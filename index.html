@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kore Brands · K&amp;CO.</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='400' font-size='32'%3EK%3C/text%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Kore Brands (K&CO.) — Branding, Strategy, Performance e Development para empreendimentos de alto padrão e marcas autorais."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://souzagabrielaraujo.github.io/korebrand-lp/" />
+  <meta property="og:title" content="Kore Brands · K&CO." />
+  <meta
+    property="og:description"
+    content="Branding, Strategy, Performance e Development para empreendimentos de alto padrão e marcas autorais."
+  />
+  <meta property="og:image" content="https://souzagabrielaraujo.github.io/korebrand-lp/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ultra-Minimal Fixed Header: "K&CO." top-left + Glass Language Circle + Glass "Iniciar projeto" -->
+  <header class="site-header" aria-label="Cabeçalho">
+    <a href="#top" class="site-header__brand">K&amp;CO.</a>
+
+    <div class="header-right">
+      <button
+        type="button"
+        class="lang-circle"
+        id="langCircleBtn"
+        aria-label="Alternar idioma (PT / EN / ES)"
+        title="PT / EN / ES"
+      >
+        PT
+      </button>
+
+      <button type="button" class="site-header__cta" id="headerCtaBtn" data-open-wizard>
+        <span data-i18n="ctaStart">Iniciar projeto</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Full-Bleed Crisp Video-Slide Hero + Kore / Kinetic Discipline -->
+    <section class="hero-reel" id="heroReel" aria-label="Showreel Kore Brands">
+      <div class="hero-reel__slides" id="heroSlides"></div>
+      <div class="hero-brand-lockup" aria-label="Kore Brands">
+        <span>Kore</span>
+        <span class="hero-brand-rotator" id="heroRotator" aria-live="off">
+          <span class="hero-rotator-word is-active">Brands.</span>
+          <span class="hero-rotator-word">Strategy.</span>
+          <span class="hero-rotator-word">Performance.</span>
+          <span class="hero-rotator-word">Digital.</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- 2. Centered Single-Sentence Value Statement (Helvetica Regular) -->
+    <section class="statement-section" id="statementSection" aria-label="Posicionamento">
+      <h1 class="statement__headline" id="statementHeadline"></h1>
+    </section>
+
+    <!-- 3. Full-Bleed Edge-to-Edge Projects (Hover on Desktop / Scroll-Focus on Mobile) -->
+    <section class="projects-section" id="projetos" aria-label="Projetos">
+      <div class="wide-projects-stack" id="wideProjectsStack"></div>
+    </section>
+
+    <!-- 4. Clean Accordion List (After Projects): Branding, Strategy, Performance, Development -->
+    <section class="disciplines-section" id="disciplinas" aria-label="Frentes de atuação">
+      <div class="accordion-list" id="accordionList">
+        <div class="acc-item" data-disc-key="Branding">
+          <button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-title">Branding</span>
+            <span class="acc-plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel__inner">
+              <div class="acc-content">
+                <div>
+                  <p class="acc-desc" data-i18n="acc.Branding.desc"></p>
+                  <div class="acc-tags" data-i18n-tags="Branding"></div>
+                </div>
+                <button type="button" class="acc-cta" data-open-wizard data-preset-disc="Branding">
+                  <span data-i18n="acc.Branding.cta">Iniciar com Branding</span>
+                  <span class="arrow-slide" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-disc-key="Strategy">
+          <button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-title">Strategy</span>
+            <span class="acc-plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel__inner">
+              <div class="acc-content">
+                <div>
+                  <p class="acc-desc" data-i18n="acc.Strategy.desc"></p>
+                  <div class="acc-tags" data-i18n-tags="Strategy"></div>
+                </div>
+                <button type="button" class="acc-cta" data-open-wizard data-preset-disc="Strategy">
+                  <span data-i18n="acc.Strategy.cta">Iniciar com Strategy</span>
+                  <span class="arrow-slide" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-disc-key="Performance">
+          <button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-title">Performance</span>
+            <span class="acc-plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel__inner">
+              <div class="acc-content">
+                <div>
+                  <p class="acc-desc" data-i18n="acc.Performance.desc"></p>
+                  <div class="acc-tags" data-i18n-tags="Performance"></div>
+                </div>
+                <button type="button" class="acc-cta" data-open-wizard data-preset-disc="Performance">
+                  <span data-i18n="acc.Performance.cta">Iniciar com Performance</span>
+                  <span class="arrow-slide" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-disc-key="Development">
+          <button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-title">Development</span>
+            <span class="acc-plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel__inner">
+              <div class="acc-content">
+                <div>
+                  <p class="acc-desc" data-i18n="acc.Development.desc"></p>
+                  <div class="acc-tags" data-i18n-tags="Development"></div>
+                </div>
+                <button type="button" class="acc-cta" data-open-wizard data-preset-disc="Development">
+                  <span data-i18n="acc.Development.cta">Iniciar com Development</span>
+                  <span class="arrow-slide" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Clean Typographic Closing Invitation + Presence Strip -->
+    <section class="closing-section" id="closingSection" aria-label="Contato">
+      <h2 class="closing-headline" data-i18n="closingHeadline"></h2>
+      <div class="closing-actions">
+        <button type="button" class="pill-btn pill-btn--white" data-open-wizard>
+          <span data-i18n="ctaStart">Iniciar projeto</span>
+        </button>
+        <a href="mailto:ola@korebrand.co" class="closing-email">ola@korebrand.co</a>
+      </div>
+      <p class="closing-cities" data-i18n="closingCities">
+        São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global
+      </p>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer with Elastic Bendable Hairline -->
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="bend-line-wrap" id="bendLineWrap" aria-hidden="true">
+      <svg class="bend-line-svg" viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <path
+          id="bendLinePath"
+          d="M 0 20 Q 600 20 1200 20"
+          fill="none"
+          stroke="rgba(255, 255, 255, 0.14)"
+          stroke-width="1"
+        />
+      </svg>
+    </div>
+
+    <div class="footer-row">
+      <a href="#top" class="footer-kco">K&amp;CO.</a>
+      <div class="footer-links">
+        <span>Kore Brands</span>
+        <a href="mailto:ola@korebrand.co">ola@korebrand.co</a>
+        <span data-i18n="footerOrigin">São Paulo · Brasil</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Centered Floating Glassmorphism CTA ("Iniciar projeto" ONLY) -->
+  <button
+    type="button"
+    class="floating-glass-cta"
+    id="floatingGlassCta"
+    data-open-wizard
+  >
+    <span data-i18n="ctaStart">Iniciar projeto</span>
+  </button>
+
+  <!-- Step-by-Step Minimalist Pop-Up (Top Progress Line + 1 Field + Big CTA) -->
+  <div class="dialog-veil" id="wizardModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Iniciar projeto">
+    <div class="step-popup">
+      <div class="step-progress" aria-hidden="true">
+        <div class="step-progress__fill" id="stepProgressFill"></div>
+      </div>
+
+      <form class="step-popup__body" id="stepForm" novalidate>
+        <div>
+          <div class="step-popup__top">
+            <button type="button" class="step-back-btn is-hidden" id="stepBackBtn" aria-label="Voltar">←</button>
+            <button type="button" class="close-circle-btn" data-close-modals aria-label="Fechar">✕</button>
+          </div>
+
+          <div class="step-stage is-active" data-step="1">
+            <h2 class="step-question" data-i18n="step1Q">O que vamos criar juntos?</h2>
+            <div class="app-pills" id="appPills" role="group" aria-label="Frentes">
+              <button type="button" class="app-pill is-selected" data-disc="Branding">Branding</button>
+              <button type="button" class="app-pill" data-disc="Strategy">Strategy</button>
+              <button type="button" class="app-pill" data-disc="Performance">Performance</button>
+              <button type="button" class="app-pill" data-disc="Development">Development</button>
+            </div>
+          </div>
+
+          <div class="step-stage" data-step="2">
+            <h2 class="step-question" data-i18n="step2Q">Qual o seu nome?</h2>
+            <input class="step-input" id="appName" type="text" placeholder="Seu nome" autocomplete="name" />
+          </div>
+
+          <div class="step-stage" data-step="3">
+            <h2 class="step-question" data-i18n="step3Q">Qual seu telefone?</h2>
+            <input class="step-input" id="appPhone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" />
+          </div>
+
+          <div class="step-stage" data-step="4">
+            <h2 class="step-question" data-i18n="step4Q">Qual o seu e-mail?</h2>
+            <input class="step-input" id="appEmail" type="email" placeholder="nome@empresa.com.br" autocomplete="email" />
+          </div>
+
+          <div class="step-stage" data-step="5">
+            <h2 class="step-question" data-i18n="step5Q">Fale sobre o projeto</h2>
+            <textarea class="step-textarea" id="appProject" rows="3" placeholder="Lançamento, marca ou objetivo"></textarea>
+          </div>
+
+          <div class="step-stage" data-step="6">
+            <h2 class="step-question" data-i18n="step6Q">Recebido.</h2>
+            <p class="step-done-text">
+              <span data-i18n="step6Thanks">Obrigado</span>, <span id="receiptName" style="color:#fff;"></span>. <span data-i18n="step6After">Nossa equipe retorna em breve.</span>
+            </p>
+          </div>
+        </div>
+
+        <button type="submit" class="step-big-cta" id="stepPrimaryCta">Continuar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Truly Wide Linear Vertical-Scrolling Project Pop-Up -->
+  <div class="dialog-veil" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="psTitle">
+    <div class="project-sheet-wrap">
+      <button type="button" class="project-sheet__close" id="psCloseBtn" aria-label="Fechar">✕</button>
+
+      <div class="project-sheet" id="projectSheet">
+        <img class="project-sheet__hero-img" id="psHeroImg" src="" alt="" />
+
+        <div class="project-sheet__editorial">
+          <div>
+            <h2 class="project-sheet__title" id="psTitle"></h2>
+            <p class="project-sheet__sub" id="psSub"></p>
+          </div>
+          <p class="project-sheet__text" id="psText"></p>
+        </div>
+
+        <div class="project-sheet__gallery" id="psGallery"></div>
+
+        <div class="project-sheet__foot">
+          <button type="button" class="pill-btn pill-btn--ghost" id="psNextBtn" style="height:40px;padding:0 18px;font-size:13.5px;">
+            <span data-i18n="nextProject">Próximo projeto</span>
+            <span class="arrow-slide">→</span>
+          </button>
+          <button type="button" class="pill-btn pill-btn--white" id="psStartBtn" style="height:40px;padding:0 20px;font-size:13.5px;">
+            <span data-i18n="ctaStart">Iniciar projeto</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-cursor-pill" id="projectCursorPill" aria-hidden="true" data-i18n="viewProject">Ver projeto</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
