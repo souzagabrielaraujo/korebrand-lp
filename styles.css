@@ -84,7 +84,7 @@ body {
   background-color: var(--scene-bg);
   color: var(--text-primary);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-weight: 400;
 }
@@ -113,39 +113,36 @@ img, video {
 }
 
 /* ==========================================================================
-   Minimal Fixed Header — "Kore Brands" top-left + "Iniciar projeto" top-right
+   Fixed Top Chrome — Enlarged K&CO. (Lexend + Difference Blend) & Glass Controls
    ========================================================================== */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 45;
-  padding: 26px var(--gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  pointer-events: none;
+:root {
+  --header-inset: clamp(28px, 6.5vw, 96px);
 }
 
-.site-header__brand {
-  pointer-events: auto;
+.site-brand-fixed {
+  position: fixed;
+  top: clamp(26px, 3vw, 40px);
+  left: var(--header-inset);
+  z-index: 50;
   font-family: var(--font-logo);
-  font-size: 16px;
+  font-size: clamp(24px, 2.5vw, 32px);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.32);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  mix-blend-mode: difference;
   transition: opacity 0.25s ease;
 }
 
-.site-header__brand:hover {
+.site-brand-fixed:hover {
   opacity: 0.72;
 }
 
-.header-right {
-  pointer-events: auto;
+.header-right-fixed {
+  position: fixed;
+  top: clamp(22px, 2.8vw, 36px);
+  right: var(--header-inset);
+  z-index: 50;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -324,18 +321,18 @@ img, video {
 
 .hero-brand-lockup {
   position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: clamp(24px, 4.2vh, 48px);
+  left: var(--header-inset);
+  right: var(--header-inset);
+  bottom: clamp(28px, 4.6vh, 52px);
   z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  font-family: var(--font-logo);
+  font-family: var(--font-sans);
   font-size: clamp(3.3rem, 9.6vw, 8.8rem);
   font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: -0.042em;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
   color: #ffffff;
   text-shadow: 0 4px 28px rgba(0, 0, 0, 0.28);
   user-select: none;
@@ -1315,8 +1312,23 @@ img, video {
 }
 
 @media (max-width: 768px) {
-  .site-header {
-    padding: 18px var(--gutter);
+  :root {
+    --header-inset: 24px;
+  }
+
+  .site-brand-fixed {
+    top: 22px;
+    font-size: 23px;
+  }
+
+  .header-right-fixed {
+    top: 16px;
+  }
+
+  .lang-circle {
+    width: 36px;
+    height: 36px;
+    font-size: 11.5px;
   }
 
   .site-header__cta {
