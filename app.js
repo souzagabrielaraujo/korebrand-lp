@@ -285,6 +285,64 @@ const PROJECTS = [
         summary: 'Identidad de hospitalidad y ecosistema digital de reservas directas para hotel boutique y residencias privadas integradas al paisaje.'
       }
     }
+  },
+  {
+    id: 'reserva-araucaria',
+    title: 'Reserva Araucária',
+    location: 'Campos do Jordão',
+    video: null,
+    frames: [
+      './assets/reserva-araucaria.jpg',
+      './assets/wide-brand-craft.jpg',
+      './assets/book-editorial.jpg'
+    ],
+    galleryRows: [
+      { type: 'full', images: ['./assets/wide-brand-craft.jpg'] },
+      { type: 'pair', images: ['./assets/reserva-araucaria.jpg', './assets/book-editorial.jpg'] }
+    ],
+    i18n: {
+      pt: {
+        category: 'Branding · Strategy',
+        summary: 'Condomínio boutique de casas assinadas em meio à mata preservada. Posicionamento silencioso, naming e materialidade inspirados em concreto, pedra e cedro.'
+      },
+      en: {
+        category: 'Branding · Strategy',
+        summary: 'Private enclave of architect-designed residences set in preserved pine forest. Quiet positioning, naming, and material system inspired by raw concrete and cedar.'
+      },
+      es: {
+        category: 'Branding · Strategy',
+        summary: 'Condominio boutique de residencias de autor en medio del bosque preservado. Posicionamiento sobrio, naming y materialidad inspirados en hormigón y cedro.'
+      }
+    }
+  },
+  {
+    id: 'mirante-leblon',
+    title: 'Mirante Leblon',
+    location: 'Rio de Janeiro',
+    video: null,
+    frames: [
+      './assets/mirante-digital.jpg',
+      './assets/sinalizacao-pedra.jpg',
+      './assets/casa-atlantica.jpg'
+    ],
+    galleryRows: [
+      { type: 'full', images: ['./assets/casa-atlantica.jpg'] },
+      { type: 'pair', images: ['./assets/mirante-digital.jpg', './assets/sinalizacao-pedra.jpg'] }
+    ],
+    i18n: {
+      pt: {
+        category: 'Performance · Development',
+        summary: 'Experiência digital interativa e apresentador em tablet para a mesa comercial de um lançamento de altíssimo padrão na Zona Sul carioca.'
+      },
+      en: {
+        category: 'Performance · Development',
+        summary: 'Interactive digital flagship and bespoke tablet sales presenter crafted for an ultra-prime residential launch in Rio de Janeiro.'
+      },
+      es: {
+        category: 'Performance · Development',
+        summary: 'Experiencia digital interactiva y presentador en tablet para el equipo comercial de un lanzamiento de altísimo estándar en Río de Janeiro.'
+      }
+    }
   }
 ];
 
@@ -439,7 +497,7 @@ function renderWideProjects() {
   PROJECTS.forEach((project, idx) => {
     const localized = project.i18n[currentLang];
     const card = document.createElement('article');
-    card.className = 'wide-project';
+    card.className = `mosaic-card mosaic-card--${(idx % 6) + 1}`;
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', project.title);
@@ -563,19 +621,41 @@ const headerCtaBtn = document.getElementById('headerCtaBtn');
 const closingSection = document.getElementById('closingSection');
 
 function updateCtaVisibility() {
+  const heroHeight = document.getElementById('heroReel').offsetHeight;
+  const pastHero = window.scrollY > heroHeight * 0.68;
+  document.body.classList.toggle('is-past-hero', pastHero);
+
   if (document.body.classList.contains('modal-open')) {
     floatingGlassCta.classList.remove('is-visible');
     headerCtaBtn.classList.add('is-hidden');
     return;
   }
-  const heroHeight = document.getElementById('heroReel').offsetHeight;
-  const pastHero = window.scrollY > heroHeight * 0.68;
   const closingTop = closingSection.getBoundingClientRect().top;
   const atClosing = closingTop < window.innerHeight - 100;
 
   headerCtaBtn.classList.toggle('is-hidden', pastHero);
   floatingGlassCta.classList.toggle('is-visible', pastHero && !atClosing);
 }
+
+// White / Dark Theme Toggle (Polestar × Work&Co White Edition <-> Darkroom)
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+function applyTheme(theme) {
+  const safeTheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', safeTheme);
+  try { localStorage.setItem('kore_theme', safeTheme); } catch (_) {}
+}
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(current === 'light' ? 'dark' : 'light');
+  });
+}
+
+try {
+  const savedTheme = localStorage.getItem('kore_theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+} catch (_) {}
 
 window.addEventListener('scroll', updateCtaVisibility, { passive: true });
 

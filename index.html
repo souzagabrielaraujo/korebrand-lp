@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,11 +28,24 @@
   <!-- Enlarged K&CO. (Lexend) with negative mix-blend-mode: difference directly on body -->
   <a href="#top" class="site-brand-fixed" aria-label="K&CO.">K&amp;CO.</a>
 
-  <!-- Glass Language Circle + Glass "Iniciar projeto" aligned with matching side inset -->
+  <!-- Glass Controls: White/Dark Toggle + Language Circle + "Iniciar projeto" -->
   <div class="header-right-fixed" role="navigation" aria-label="Ações">
     <button
       type="button"
-      class="lang-circle"
+      class="glass-circle"
+      id="themeToggleBtn"
+      aria-label="Alternar versão clara / escura"
+      title="White / Dark"
+    >
+      <svg class="theme-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.35" />
+        <path d="M10 2.8A7.2 7.2 0 0 1 10 17.2Z" fill="currentColor" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="glass-circle"
       id="langCircleBtn"
       aria-label="Alternar idioma (PT / EN / ES)"
       title="PT / EN / ES"
@@ -46,7 +59,7 @@
   </div>
 
   <main id="top">
-    <!-- 1. Full-Bleed Crisp Video-Slide Hero + Kore / Kinetic Discipline -->
+    <!-- 1. Full-Bleed Crisp Video-Slide Hero + Helvetica Now Display Kore / Kinetic Discipline -->
     <section class="hero-reel" id="heroReel" aria-label="Showreel Kore Brands">
       <div class="hero-reel__slides" id="heroSlides"></div>
       <div class="hero-brand-lockup" aria-label="Kore Brands">
@@ -60,17 +73,17 @@
       </div>
     </section>
 
-    <!-- 2. Centered Single-Sentence Value Statement (Helvetica Regular) -->
+    <!-- 2. Centered Single-Sentence Statement (Helvetica Now Display Regular) -->
     <section class="statement-section" id="statementSection" aria-label="Posicionamento">
       <h1 class="statement__headline" id="statementHeadline"></h1>
     </section>
 
-    <!-- 3. Full-Bleed Edge-to-Edge Projects (Hover on Desktop / Scroll-Focus on Mobile) -->
+    <!-- 3. Asymmetric 12-Column Swiss Mosaic Projects -->
     <section class="projects-section" id="projetos" aria-label="Projetos">
-      <div class="wide-projects-stack" id="wideProjectsStack"></div>
+      <div class="mosaic-grid" id="wideProjectsStack"></div>
     </section>
 
-    <!-- 4. Clean Accordion List (After Projects): Branding, Strategy, Performance, Development -->
+    <!-- 4. Clean Accordion List: Branding, Strategy, Performance, Development -->
     <section class="disciplines-section" id="disciplinas" aria-label="Frentes de atuação">
       <div class="accordion-list" id="accordionList">
         <div class="acc-item" data-disc-key="Branding">
@@ -163,7 +176,7 @@
     <section class="closing-section" id="closingSection" aria-label="Contato">
       <h2 class="closing-headline" data-i18n="closingHeadline"></h2>
       <div class="closing-actions">
-        <button type="button" class="pill-btn pill-btn--white" data-open-wizard>
+        <button type="button" class="pill-btn pill-btn--solid" data-open-wizard>
           <span data-i18n="ctaStart">Iniciar projeto</span>
         </button>
         <a href="mailto:ola@korebrand.co" class="closing-email">ola@korebrand.co</a>
@@ -182,7 +195,6 @@
           id="bendLinePath"
           d="M 0 20 Q 600 20 1200 20"
           fill="none"
-          stroke="rgba(255, 255, 255, 0.14)"
           stroke-width="1"
         />
       </svg>
@@ -255,7 +267,7 @@
           <div class="step-stage" data-step="6">
             <h2 class="step-question" data-i18n="step6Q">Recebido.</h2>
             <p class="step-done-text">
-              <span data-i18n="step6Thanks">Obrigado</span>, <span id="receiptName" style="color:#fff;"></span>. <span data-i18n="step6After">Nossa equipe retorna em breve.</span>
+              <span data-i18n="step6Thanks">Obrigado</span>, <span id="receiptName" style="color:var(--text-primary);"></span>. <span data-i18n="step6After">Nossa equipe retorna em breve.</span>
             </p>
           </div>
         </div>
@@ -288,7 +300,7 @@
             <span data-i18n="nextProject">Próximo projeto</span>
             <span class="arrow-slide">→</span>
           </button>
-          <button type="button" class="pill-btn pill-btn--white" id="psStartBtn" style="height:40px;padding:0 20px;font-size:13.5px;">
+          <button type="button" class="pill-btn pill-btn--solid" id="psStartBtn" style="height:40px;padding:0 20px;font-size:13.5px;">
             <span data-i18n="ctaStart">Iniciar projeto</span>
           </button>
         </div>
