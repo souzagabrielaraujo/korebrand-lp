@@ -1,7 +1,7 @@
 /* ==========================================================================
    Kore Brands · K&CO. (korebrand.co)
-   Official Helvetica Now Display + Lexend K&CO. Logo,
-   Polestar / Work&Co White & Dark Editions, Asymmetric 12-Col Swiss Mosaic
+   Official Helvetica Now Display (Bold 700 Display + Regular 400 UI)
+   Lexend Exclusively on K&CO. Logo, Looping Hero Video, Flush Tight Mosaic
    ========================================================================== */
 
 @font-face {
@@ -38,7 +38,7 @@
   src: url('./fonts/HelveticaNowDisplay-Bold.woff2') format('woff2');
 }
 
-/* Dark Theme Tokens (Default Darkroom) */
+/* Dark Theme Tokens */
 :root {
   --scene-bg: #000000;
   --surface-1: #0c0c0d;
@@ -77,13 +77,13 @@
   --font-sans: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
-  --header-inset: clamp(28px, 6.5vw, 96px);
+  --header-inset: clamp(24px, 5vw, 72px);
 }
 
-/* White Version Tokens (Polestar × Work & Co Editorial Alabaster) */
+/* White Version Tokens (Polestar × Work & Co Alabaster) */
 [data-theme="light"] {
   --scene-bg: #f7f7f5;
-  --surface-1: #ecece8;
+  --surface-1: #eaeae6;
   --surface-2: #ffffff;
 
   --text-primary: #0a0a0a;
@@ -171,11 +171,11 @@ img, video {
    ========================================================================== */
 .site-brand-fixed {
   position: fixed;
-  top: clamp(26px, 3vw, 40px);
+  top: clamp(26px, 3vw, 38px);
   left: var(--header-inset);
   z-index: 50;
   font-family: var(--font-logo);
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-size: clamp(24px, 2.4vw, 32px);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -190,7 +190,7 @@ img, video {
 
 .header-right-fixed {
   position: fixed;
-  top: clamp(22px, 2.8vw, 36px);
+  top: clamp(22px, 2.8vw, 34px);
   right: var(--header-inset);
   z-index: 50;
   display: flex;
@@ -250,7 +250,7 @@ img, video {
 /* Adapt top glass controls smoothly when scrolling over White Version canvas */
 [data-theme="light"] body.is-past-hero .glass-circle,
 [data-theme="light"] .floating-glass-cta {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid rgba(10, 10, 10, 0.14);
   box-shadow:
     0 12px 32px rgba(0, 0, 0, 0.09),
@@ -260,7 +260,7 @@ img, video {
 
 [data-theme="light"] body.is-past-hero .glass-circle:hover,
 [data-theme="light"] .floating-glass-cta:hover {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border-color: rgba(10, 10, 10, 0.28);
 }
 
@@ -335,7 +335,7 @@ img, video {
 }
 
 /* ==========================================================================
-   Section 1: Full-Bleed Crisp Video-Slide Hero + Helvetica Kore / Rotator
+   Section 1: Full-Bleed Crisp Looping Hero Video + Helvetica Bold Lockup
    ========================================================================== */
 .hero-reel {
   position: relative;
@@ -348,32 +348,13 @@ img, video {
   isolation: isolate;
 }
 
-.hero-reel__slides {
+.hero-reel__video {
   position: absolute;
   inset: 0;
-  z-index: 1;
-}
-
-.hero-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: scale(1.045);
-  transition: opacity 0.65s ease, transform 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: opacity, transform;
-}
-
-.hero-slide.is-active {
-  opacity: 1;
-  transform: scale(1);
-  z-index: 2;
-}
-
-.hero-slide img,
-.hero-slide video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  z-index: 1;
 }
 
 .hero-brand-lockup {
@@ -386,23 +367,23 @@ img, video {
   flex-direction: column;
   align-items: flex-start;
   font-family: var(--font-sans);
-  font-size: clamp(3.3rem, 9.4vw, 8.6rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  font-size: clamp(3.1rem, 8.6vw, 8rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
   color: #ffffff;
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.28);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.24);
   user-select: none;
   opacity: 0;
-  transform: translateY(18px);
-  animation: kcoEnter 0.95s var(--ease-expo) 0.08s forwards;
+  transform: translateY(16px);
+  animation: kcoEnter 0.85s var(--ease-expo) 0.08s forwards;
 }
 
 .hero-brand-rotator {
   position: relative;
   display: block;
   width: 100%;
-  height: 1.08em;
+  height: 1.1em;
   overflow: hidden;
 }
 
@@ -412,10 +393,10 @@ img, video {
   top: 0;
   display: block;
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.92);
-  transform: translateY(110%);
+  color: rgba(255, 255, 255, 0.94);
+  transform: translateY(105%);
   opacity: 0;
-  transition: transform 0.72s var(--ease-expo), opacity 0.45s ease;
+  transition: transform 0.62s var(--ease-expo) 0.08s, opacity 0.36s ease 0.08s;
 }
 
 .hero-rotator-word.is-active {
@@ -424,8 +405,9 @@ img, video {
 }
 
 .hero-rotator-word.is-exit {
-  transform: translateY(-110%);
+  transform: translateY(-105%);
   opacity: 0;
+  transition: transform 0.34s cubic-bezier(0.55, 0, 1, 0.45), opacity 0.2s ease;
 }
 
 @keyframes kcoEnter {
@@ -436,48 +418,39 @@ img, video {
 }
 
 /* ==========================================================================
-   Section 2: Centered Statement (Helvetica Now Display Regular)
+   Section 2: Scroll-Scrubbed Statement (Helvetica Now Display Bold)
    ========================================================================== */
 .statement-section {
   background: var(--scene-bg);
-  padding: clamp(120px, 16vh, 210px) var(--header-inset) clamp(100px, 14vh, 175px);
+  padding: clamp(110px, 15vh, 195px) var(--header-inset) clamp(96px, 13vh, 165px);
   display: flex;
   justify-content: center;
   text-align: center;
 }
 
 .statement__headline {
-  max-width: 920px;
+  max-width: 980px;
   font-family: var(--font-sans);
-  font-size: clamp(1.65rem, 3.2vw, 2.85rem);
-  font-weight: 400;
-  line-height: 1.22;
-  letter-spacing: -0.028em;
+  font-size: clamp(1.75rem, 3.55vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.032em;
   color: var(--text-primary);
 }
 
-.statement__headline .muted-span {
-  color: var(--text-muted);
-}
-
-.reveal-word {
+.scroll-word {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.72s var(--ease-expo), transform 0.82s var(--ease-expo);
-}
-
-.statement-section.is-visible .reveal-word {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 0.16;
+  will-change: opacity;
+  transition: opacity 0.12s linear;
 }
 
 /* ==========================================================================
-   Section 3: Modern Minimalist Swiss Mosaic Grid (Polestar × Work & Co)
-   12-Column Asymmetric Architectural Rhythm with Generous Margins
+   Section 3: Tight Architectural Flush Mosaic (Work & Co × Polestar Precision)
+   Flush 7/5 + 5/7 Rows, Minimal 10px Seam, Hover-Only Refined Bold Titles
    ========================================================================== */
 .projects-section {
-  max-width: 1580px;
+  max-width: 1680px;
   margin: 0 auto;
   padding: 0 var(--header-inset);
 }
@@ -485,27 +458,24 @@ img, video {
 .mosaic-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(18px, 2.8vw, 44px);
-  row-gap: clamp(36px, 5.5vw, 84px);
-  align-items: start;
+  gap: 10px;
 }
 
 .mosaic-card {
   position: relative;
   width: 100%;
+  height: clamp(300px, 31vw, 490px);
   overflow: hidden;
   background: var(--surface-1);
   cursor: pointer;
   isolation: isolate;
 }
 
-/* Asymmetric editorial proportions across 6 projects */
-.mosaic-card--1 { grid-column: 1 / span 7; aspect-ratio: 16 / 11; }
-.mosaic-card--2 { grid-column: 8 / span 5; aspect-ratio: 4 / 5; margin-top: clamp(32px, 5vw, 88px); }
-.mosaic-card--3 { grid-column: 1 / span 4; aspect-ratio: 4 / 5; }
-.mosaic-card--4 { grid-column: 5 / span 8; aspect-ratio: 16 / 10; margin-top: clamp(24px, 4vw, 64px); }
-.mosaic-card--5 { grid-column: 1 / span 6; aspect-ratio: 4 / 3; }
-.mosaic-card--6 { grid-column: 7 / span 6; aspect-ratio: 1 / 1; margin-top: clamp(28px, 4.5vw, 72px); }
+/* Flush 2-row asymmetric Swiss mosaic (all horizontal & vertical seams align cleanly) */
+.mosaic-card--1 { grid-column: 1 / span 7; }
+.mosaic-card--2 { grid-column: 8 / span 5; }
+.mosaic-card--3 { grid-column: 1 / span 5; }
+.mosaic-card--4 { grid-column: 6 / span 7; }
 
 .wide-project__frames {
   position: absolute;
@@ -520,8 +490,8 @@ img, video {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.035);
-  transition: opacity 0.45s ease, transform 0.95s var(--ease-expo);
+  transform: scale(1.02);
+  transition: opacity 0.4s ease, transform 0.85s var(--ease-expo);
 }
 
 .wide-project__frame.is-active {
@@ -531,7 +501,7 @@ img, video {
 }
 
 .mosaic-card:hover .wide-project__frame.is-active {
-  transform: scale(1.028);
+  transform: scale(1.024);
 }
 
 .wide-project__video {
@@ -542,7 +512,7 @@ img, video {
   object-fit: cover;
   opacity: 0;
   z-index: 3;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
   pointer-events: none;
 }
 
@@ -556,58 +526,61 @@ img, video {
   z-index: 4;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.72) 0%,
-    rgba(0, 0, 0, 0.2) 32%,
-    rgba(0, 0, 0, 0) 60%
+    rgba(0, 0, 0, 0.54) 0%,
+    rgba(0, 0, 0, 0.14) 26%,
+    rgba(0, 0, 0, 0) 48%
   );
 }
 
 .wide-project__bottom {
   position: absolute;
-  left: clamp(18px, 2.2vw, 30px);
-  right: clamp(18px, 2.2vw, 30px);
-  bottom: clamp(18px, 2.2vw, 28px);
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
   z-index: 5;
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.35s ease, transform 0.42s var(--ease-expo);
+  transform: translateY(6px);
+  transition: opacity 0.28s ease, transform 0.36s var(--ease-expo);
+  pointer-events: none;
 }
 
-.mosaic-card:hover .wide-project__scrim,
-.mosaic-card:focus-visible .wide-project__scrim,
-.mosaic-card.is-in-focus .wide-project__scrim,
-.mosaic-card:hover .wide-project__bottom,
-.mosaic-card:focus-visible .wide-project__bottom,
-.mosaic-card.is-in-focus .wide-project__bottom {
-  opacity: 1;
-  transform: translateY(0);
+/* Strictly hover / keyboard focus only — clean uncluttered frames at rest & on mobile scroll */
+@media (hover: hover) and (pointer: fine) {
+  .mosaic-card:hover .wide-project__scrim,
+  .mosaic-card:focus-visible .wide-project__scrim,
+  .mosaic-card:hover .wide-project__bottom,
+  .mosaic-card:focus-visible .wide-project__bottom {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .wide-project__title {
-  font-size: clamp(1.2rem, 1.85vw, 1.65rem);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.16;
+  line-height: 1.18;
   color: #ffffff;
 }
 
 .wide-project__meta {
-  margin-top: 4px;
-  font-size: 13px;
+  margin-top: 3px;
+  font-size: 12.5px;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* ==========================================================================
-   Section 4: Clean Accordion List (After Mosaic)
+   Section 4: Clean Accordion List (Helvetica Now Display Bold Titles)
    ========================================================================== */
 .disciplines-section {
-  max-width: 1580px;
+  max-width: 1680px;
   margin: 0 auto;
-  padding: clamp(120px, 16vh, 200px) var(--header-inset) clamp(64px, 8vh, 110px);
+  padding: clamp(104px, 14vh, 180px) var(--header-inset) clamp(64px, 8vh, 110px);
 }
 
 .accordion-list {
@@ -625,7 +598,7 @@ img, video {
 
 .acc-trigger {
   width: 100%;
-  padding: clamp(24px, 3vw, 34px) 0;
+  padding: clamp(24px, 2.8vw, 34px) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -634,12 +607,13 @@ img, video {
 }
 
 .acc-title {
-  font-size: clamp(1.65rem, 3.1vw, 2.6rem);
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.08;
   color: var(--text-primary);
-  opacity: 0.88;
+  opacity: 0.9;
   transition: transform 0.4s var(--ease-expo), opacity 0.25s ease;
 }
 
@@ -664,7 +638,7 @@ img, video {
   content: '';
   position: absolute;
   width: 14px;
-  height: 1px;
+  height: 1.5px;
   background: var(--text-muted);
   transition: transform 0.35s var(--ease-expo), opacity 0.25s ease, background-color 0.25s ease;
 }
@@ -753,7 +727,7 @@ img, video {
    Section 5: Clean Typographic Closing Invitation + Presence Strip
    ========================================================================== */
 .closing-section {
-  max-width: 1580px;
+  max-width: 1680px;
   margin: 0 auto;
   padding: clamp(86px, 11vh, 145px) var(--header-inset) clamp(40px, 6vh, 72px);
   display: flex;
@@ -766,9 +740,9 @@ img, video {
   max-width: 780px;
   font-family: var(--font-sans);
   font-size: clamp(2rem, 4.1vw, 3.55rem);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   color: var(--text-primary);
 }
 
@@ -853,7 +827,7 @@ img, video {
    Minimalist Footer + Elastic Bendable Hairline
    ========================================================================== */
 .site-footer {
-  max-width: 1580px;
+  max-width: 1680px;
   margin: 0 auto;
   padding: 84px var(--header-inset) 110px;
 }
@@ -1022,10 +996,11 @@ img, video {
 }
 
 .step-question {
+  font-family: var(--font-sans);
   font-size: 22px;
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.24;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.22;
   color: var(--text-primary);
 }
 
@@ -1174,12 +1149,14 @@ img, video {
   scrollbar-width: thin;
 }
 
-.project-sheet__hero-img {
+.project-sheet__hero-media img,
+.project-sheet__hero-media video {
   width: 100%;
   aspect-ratio: 16 / 9;
   max-height: 76vh;
   object-fit: cover;
   display: block;
+  background: #0a0a0c;
 }
 
 .project-sheet__editorial {
@@ -1191,11 +1168,12 @@ img, video {
 }
 
 .project-sheet__title {
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
-  line-height: 1.15;
+  line-height: 1.14;
 }
 
 .project-sheet__sub {
@@ -1319,24 +1297,23 @@ img, video {
 
   .mosaic-grid {
     grid-template-columns: 1fr;
-    row-gap: 20px;
+    gap: 8px;
   }
 
+  .mosaic-card,
   .mosaic-card--1,
   .mosaic-card--2,
   .mosaic-card--3,
-  .mosaic-card--4,
-  .mosaic-card--5,
-  .mosaic-card--6 {
+  .mosaic-card--4 {
     grid-column: auto;
-    margin-top: 0;
-    aspect-ratio: 4 / 3;
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
 }
 
 @media (max-width: 768px) {
   :root {
-    --header-inset: 22px;
+    --header-inset: 18px;
   }
 
   .site-brand-fixed {
