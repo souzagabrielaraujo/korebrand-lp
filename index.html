@@ -22,7 +22,7 @@
   />
   <meta property="og:image" content="https://souzagabrielaraujo.github.io/korebrand-lp/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="./styles.css?v=20261218k" />
+  <link rel="stylesheet" href="./styles.css?v=20261218l" />
 </head>
 <body>
   <!-- Enlarged K&CO. (Lexend) with negative mix-blend-mode: difference directly on body -->
@@ -246,10 +246,22 @@
           <div class="step-stage is-active" data-step="1">
             <h2 class="step-question" data-i18n="step1Q">O que vamos criar juntos?</h2>
             <div class="app-pills" id="appPills" role="group" aria-label="Frentes">
-              <button type="button" class="app-pill is-selected" data-disc="Branding">Branding</button>
-              <button type="button" class="app-pill" data-disc="Strategy">Strategy</button>
-              <button type="button" class="app-pill" data-disc="Performance">Performance</button>
-              <button type="button" class="app-pill" data-disc="Development">Development</button>
+              <button type="button" class="app-pill is-selected" data-disc="Branding">
+                <span>Branding</span>
+                <span class="app-pill__dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="app-pill" data-disc="Strategy">
+                <span>Strategy</span>
+                <span class="app-pill__dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="app-pill" data-disc="Performance">
+                <span>Performance</span>
+                <span class="app-pill__dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="app-pill" data-disc="Development">
+                <span>Development</span>
+                <span class="app-pill__dot" aria-hidden="true"></span>
+              </button>
             </div>
           </div>
 
@@ -259,7 +271,7 @@
           </div>
 
           <div class="step-stage" data-step="3">
-            <h2 class="step-question" data-i18n="step3Q">Qual seu telefone?</h2>
+            <h2 class="step-question" data-i18n="step3Q">Qual o seu WhatsApp?</h2>
             <input class="step-input" id="appPhone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" />
           </div>
 
@@ -269,8 +281,8 @@
           </div>
 
           <div class="step-stage" data-step="5">
-            <h2 class="step-question" data-i18n="step5Q">Fale sobre o projeto</h2>
-            <textarea class="step-textarea" id="appProject" rows="3" placeholder="Lançamento, marca ou objetivo"></textarea>
+            <h2 class="step-question" data-i18n="step5Q">Conte sobre o empreendimento</h2>
+            <textarea class="step-textarea" id="appProject" rows="3" placeholder="Cidade, estágio do lançamento ou objetivo"></textarea>
           </div>
 
           <div class="step-stage" data-step="6">
@@ -286,10 +298,16 @@
     </div>
   </div>
 
-  <!-- Truly Wide Linear Vertical-Scrolling Project Pop-Up -->
-  <div class="dialog-veil" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="psTitle">
+  <!-- Full-Screen Fluid Editorial Project Page Overlay -->
+  <div class="dialog-veil project-page-veil" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="psTitle">
     <div class="project-sheet-wrap">
-      <button type="button" class="project-sheet__close" id="psCloseBtn" aria-label="Fechar">✕</button>
+      <div class="project-sheet__topbar">
+        <button type="button" class="project-sheet__back" id="psBackBtn" aria-label="Voltar">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="backLabel">Voltar</span>
+        </button>
+        <button type="button" class="project-sheet__close" id="psCloseBtn" aria-label="Fechar">✕</button>
+      </div>
 
       <div class="project-sheet" id="projectSheet">
         <img class="project-sheet__hero-img" id="psHeroImg" src="" alt="" />
@@ -305,13 +323,19 @@
         <div class="project-sheet__gallery" id="psGallery"></div>
 
         <div class="project-sheet__foot">
-          <button type="button" class="pill-btn pill-btn--ghost" id="psNextBtn" style="height:40px;padding:0 18px;font-size:13.5px;">
-            <span data-i18n="nextProject">Próximo projeto</span>
-            <span class="arrow-slide">→</span>
+          <button type="button" class="project-sheet__next-card" id="psNextBtn">
+            <span class="project-sheet__next-label" data-i18n="nextProject">Próximo projeto</span>
+            <span class="project-sheet__next-row">
+              <span class="project-sheet__next-title" id="psNextTitle"></span>
+              <span class="arrow-slide" aria-hidden="true">→</span>
+            </span>
           </button>
-          <button type="button" class="pill-btn pill-btn--solid" id="psStartBtn" style="height:40px;padding:0 20px;font-size:13.5px;">
-            <span data-i18n="ctaStart">Iniciar projeto</span>
-          </button>
+
+          <div class="project-sheet__foot-cta">
+            <button type="button" class="pill-btn pill-btn--solid project-sheet__cta-btn" id="psStartBtn">
+              <span data-i18n="ctaStart">Iniciar projeto</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -320,6 +344,6 @@
   <div class="project-cursor-pill" id="projectCursorPill" aria-hidden="true" data-i18n="viewProject">Ver projeto</div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=20261218k"></script>
+  <script src="./app.js?v=20261218l"></script>
 </body>
 </html>

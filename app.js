@@ -16,6 +16,7 @@ const I18N = {
   pt: {
     htmlLang: 'pt-BR',
     ctaStart: 'Iniciar projeto',
+    backLabel: 'Voltar',
     whatWeDo: 'O que fazemos',
     heroMicroLead: 'Lançamentos imobiliários',
     statementLead: 'Elevamos a percepção de valor do seu empreendimento para maximizar o VGV',
@@ -27,9 +28,9 @@ const I18N = {
     viewProject: 'Ver projeto',
     step1Q: 'O que vamos criar juntos?',
     step2Q: 'Qual o seu nome?',
-    step3Q: 'Qual seu telefone?',
+    step3Q: 'Qual o seu WhatsApp?',
     step4Q: 'Qual o seu e-mail?',
-    step5Q: 'Fale sobre o projeto',
+    step5Q: 'Conte sobre o empreendimento',
     step6Q: 'Recebido.',
     step6Thanks: 'Obrigado',
     step6After: 'Nossa equipe retorna em breve.',
@@ -39,7 +40,7 @@ const I18N = {
     phName: 'Seu nome',
     phPhone: '(11) 99999-9999',
     phEmail: 'nome@empresa.com.br',
-    phProject: 'Lançamento, marca ou objetivo',
+    phProject: 'Cidade, estágio do lançamento ou objetivo',
     refPrefix: 'Referência',
     toastSent: 'Enviado.',
     acc: {
@@ -68,6 +69,7 @@ const I18N = {
   en: {
     htmlLang: 'en',
     ctaStart: 'Start a project',
+    backLabel: 'Back',
     whatWeDo: 'What we do',
     heroMicroLead: 'Real estate launches',
     statementLead: 'We elevate the perceived value of your development to maximize GDV',
@@ -79,9 +81,9 @@ const I18N = {
     viewProject: 'View project',
     step1Q: 'What are we building together?',
     step2Q: 'What is your name?',
-    step3Q: 'What is your phone number?',
+    step3Q: 'What is your WhatsApp?',
     step4Q: 'What is your email?',
-    step5Q: 'Tell us about the project',
+    step5Q: 'Tell us about the development',
     step6Q: 'Received.',
     step6Thanks: 'Thank you',
     step6After: 'Our direction team will reach out shortly.',
@@ -91,7 +93,7 @@ const I18N = {
     phName: 'Your name',
     phPhone: '+1 (555) 000-0000',
     phEmail: 'name@company.com',
-    phProject: 'Launch, brand, or key objective',
+    phProject: 'City, launch stage, or key objective',
     refPrefix: 'Reference',
     toastSent: 'Sent.',
     acc: {
@@ -120,6 +122,7 @@ const I18N = {
   es: {
     htmlLang: 'es',
     ctaStart: 'Iniciar proyecto',
+    backLabel: 'Volver',
     whatWeDo: 'Lo que hacemos',
     heroMicroLead: 'Lanzamientos inmobiliarios',
     statementLead: 'Elevamos la percepción de valor de tu desarrollo para maximizar el VGV',
@@ -131,9 +134,9 @@ const I18N = {
     viewProject: 'Ver proyecto',
     step1Q: '¿Qué vamos a crear juntos?',
     step2Q: '¿Cuál es tu nombre?',
-    step3Q: '¿Cuál es tu teléfono?',
+    step3Q: '¿Cuál es tu WhatsApp?',
     step4Q: '¿Cuál es tu correo?',
-    step5Q: 'Cuéntanos sobre el proyecto',
+    step5Q: 'Cuéntanos sobre el desarrollo',
     step6Q: 'Recibido.',
     step6Thanks: 'Gracias',
     step6After: 'Nuestro equipo responderá muy pronto.',
@@ -143,7 +146,7 @@ const I18N = {
     phName: 'Tu nombre',
     phPhone: '+55 (11) 99999-9999',
     phEmail: 'nombre@empresa.com',
-    phProject: 'Lanzamiento, marca u objetivo',
+    phProject: 'Ciudad, etapa del lanzamiento u objetivo',
     refPrefix: 'Referencia',
     toastSent: 'Enviado.',
     acc: {
@@ -695,29 +698,52 @@ try {
 window.addEventListener('scroll', updateCtaVisibility, { passive: true });
 
 /* ==========================================================================
-   6. Modals & Truly Wide Linear Project Sheet
+   6. Modals & Full-Screen Fluid Editorial Project Page
    ========================================================================== */
 const wizardModal = document.getElementById('wizardModal');
 const projectModal = document.getElementById('projectModal');
 const projectSheet = document.getElementById('projectSheet');
+let hasModalHistoryEntry = false;
 
-function closeAllModals() {
+function closeAllModals(fromPopState = false) {
+  const wasOpen = projectModal.classList.contains('is-open') || wizardModal.classList.contains('is-open');
   [wizardModal, projectModal].forEach((m) => {
     m.classList.remove('is-open');
     m.setAttribute('aria-hidden', 'true');
   });
   document.body.classList.remove('modal-open');
   updateCtaVisibility();
+
+  if (wasOpen && hasModalHistoryEntry && !fromPopState) {
+    hasModalHistoryEntry = false;
+    try { history.back(); } catch (_) {}
+  } else if (fromPopState) {
+    hasModalHistoryEntry = false;
+  }
 }
 
 function openModal(el) {
-  closeAllModals();
+  [wizardModal, projectModal].forEach((m) => {
+    m.classList.remove('is-open');
+    m.setAttribute('aria-hidden', 'true');
+  });
   if (projectCursorPill) projectCursorPill.classList.remove('is-visible');
   el.classList.add('is-open');
   el.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
   updateCtaVisibility();
+
+  if (!hasModalHistoryEntry) {
+    hasModalHistoryEntry = true;
+    try { history.pushState({ koreModal: true }, ''); } catch (_) {}
+  }
 }
+
+window.addEventListener('popstate', () => {
+  if (projectModal.classList.contains('is-open') || wizardModal.classList.contains('is-open')) {
+    closeAllModals(true);
+  }
+});
 
 [wizardModal, projectModal].forEach((m) => {
   m.addEventListener('click', (e) => {
@@ -726,7 +752,7 @@ function openModal(el) {
 });
 
 document.querySelectorAll('[data-close-modals]').forEach((btn) => {
-  btn.addEventListener('click', closeAllModals);
+  btn.addEventListener('click', () => closeAllModals());
 });
 
 let activeProjectIndex = 0;
@@ -734,6 +760,7 @@ let activeProjectIndex = 0;
 function renderProjectSheet(index) {
   activeProjectIndex = ((index % PROJECTS.length) + PROJECTS.length) % PROJECTS.length;
   const p = PROJECTS[activeProjectIndex];
+  const nextP = PROJECTS[(activeProjectIndex + 1) % PROJECTS.length];
   const localized = p.i18n[currentLang];
 
   document.getElementById('psHeroImg').src = p.frames[0];
@@ -741,6 +768,9 @@ function renderProjectSheet(index) {
   document.getElementById('psTitle').textContent = p.title;
   document.getElementById('psSub').textContent = `${p.location} · ${localized.category}`;
   document.getElementById('psText').textContent = localized.summary;
+
+  const nextTitleEl = document.getElementById('psNextTitle');
+  if (nextTitleEl && nextP) nextTitleEl.textContent = nextP.title;
 
   document.getElementById('psGallery').innerHTML = p.galleryRows
     .map((row) => {
@@ -767,7 +797,10 @@ function openProjectSheet(index) {
   openModal(projectModal);
 }
 
-document.getElementById('psCloseBtn').addEventListener('click', closeAllModals);
+document.getElementById('psCloseBtn').addEventListener('click', () => closeAllModals());
+const psBackBtn = document.getElementById('psBackBtn');
+if (psBackBtn) psBackBtn.addEventListener('click', () => closeAllModals());
+
 document.getElementById('psNextBtn').addEventListener('click', () => {
   renderProjectSheet(activeProjectIndex + 1);
 });
@@ -775,6 +808,23 @@ document.getElementById('psStartBtn').addEventListener('click', () => {
   const p = PROJECTS[activeProjectIndex];
   openAppPopup({ refProject: p ? p.title : null });
 });
+
+// Gentle BR WhatsApp auto-mask when typing digits without international '+'
+const appPhoneInput = document.getElementById('appPhone');
+if (appPhoneInput) {
+  appPhoneInput.addEventListener('input', (e) => {
+    const raw = e.target.value;
+    if (raw.startsWith('+')) return;
+    const digits = raw.replace(/\D/g, '').slice(0, 11);
+    let formatted = digits;
+    if (digits.length > 6) {
+      formatted = `(${digits.slice(0, 2)}) ${digits.slice(2, digits.length - 4)}-${digits.slice(-4)}`;
+    } else if (digits.length > 2) {
+      formatted = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    }
+    e.target.value = formatted;
+  });
+}
 
 /* ==========================================================================
    7. Minimalist Step-by-Step Pop-Up (Top Progress Line + 1 Field + Big CTA)
