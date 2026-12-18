@@ -190,7 +190,7 @@ const PROJECTS = [
   {
     id: 'konder-78',
     title: 'KONDER 78',
-    location: 'Branding · Film',
+    location: 'São Paulo',
     video: './assets/konder78.mp4',
     frames: [
       './assets/konder78-poster.jpg'
