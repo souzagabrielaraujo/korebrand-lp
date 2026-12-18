@@ -445,10 +445,8 @@ img, video {
 }
 
 .scrub-char {
-  display: inline-block;
-  opacity: 0.14;
-  transform: translateY(4px);
-  will-change: opacity, transform;
+  display: inline;
+  opacity: 0.16;
 }
 
 /* ==========================================================================

@@ -425,7 +425,7 @@ function renderStatement() {
   }
 
   wrapChars(statementHeadline);
-  if (typeof updateScrollEffects === 'function') updateScrollEffects();
+  if (typeof updateScrollEffects === 'function') updateScrollEffects(true);
 }
 
 /* ==========================================================================
@@ -629,7 +629,7 @@ function renderWideProjects() {
     wideProjectsStack.appendChild(card);
   });
 
-  if (typeof updateScrollEffects === 'function') updateScrollEffects();
+  if (typeof updateScrollEffects === 'function') updateScrollEffects(true);
 }
 
 /* ==========================================================================
@@ -1002,14 +1002,13 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ==========================================================================
-   10. Restrained Scroll Choreography & Weightless Smooth Desktop Scroll
+   10. Liquid-Silk Scroll Choreography (dt-Normalized Damped Interpolation)
    ========================================================================== */
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const heroReelEl = document.getElementById('heroReel');
 const heroBrandLockup = document.querySelector('.hero-brand-lockup');
 const disciplinesLeadEl = document.querySelector('.disciplines-lead');
 const accItemEls = Array.from(document.querySelectorAll('#accordionList .acc-item'));
-let scrollRafPending = false;
 
 function clamp01(v) {
   return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -1019,106 +1018,222 @@ function smoothstep(t) {
   return t * t * (3 - 2 * t);
 }
 
-function updateScrollEffects() {
-  scrollRafPending = false;
+// Damped visual states so elements glide instead of snapping with scroll ticks
+const motionState = {
+  heroP: 0,
+  statementP: 0,
+  statementFloat: 0,
+  cards: [],
+  lead: 0,
+  acc: accItemEls.map(() => 0),
+  closing: 0
+};
+
+let motionRaf = null;
+let lastFrameTime = 0;
+
+function ensureCardStateLength() {
+  while (motionState.cards.length < projectControllers.length) {
+    motionState.cards.push({ enter: 0, travel: 0.5 });
+  }
+  motionState.cards.length = projectControllers.length;
+}
+
+function readScrollTargets() {
   const vh = window.innerHeight || 800;
   const sy = window.scrollY || 0;
 
-  if (prefersReducedMotion) {
-    scrubChars.forEach((ch) => {
-      ch.style.opacity = '1';
-      ch.style.transform = 'none';
-    });
-    return;
+  // Batched DOM reads (zero interleaved writes)
+  const heroH = heroReelEl ? heroReelEl.offsetHeight || vh : vh;
+  const heroP = clamp01(sy / heroH);
+
+  let statementP = 0;
+  let statementFloat = 0;
+  if (statementHeadline) {
+    const r = statementHeadline.getBoundingClientRect();
+    const span = vh * 0.72 + r.height * 0.45;
+    statementP = clamp01((vh * 0.94 - r.top) / span);
+    statementFloat = smoothstep(clamp01((vh * 1.02 - r.top) / (vh * 0.45)));
   }
 
+  const cardTargets = projectControllers.map(({ card }) => {
+    const r = card.getBoundingClientRect();
+    const enter = smoothstep(clamp01((vh * 1.06 - r.top) / (vh * 0.56)));
+    const travel = clamp01((vh - r.top) / (vh + r.height));
+    return { enter, travel };
+  });
+
+  let lead = 1;
+  if (disciplinesLeadEl) {
+    const r = disciplinesLeadEl.getBoundingClientRect();
+    lead = smoothstep(clamp01((vh * 1.02 - r.top) / (vh * 0.42)));
+  }
+
+  const acc = accItemEls.map((item) => {
+    const r = item.getBoundingClientRect();
+    return smoothstep(clamp01((vh * 1.02 - r.top) / (vh * 0.4)));
+  });
+
+  let closing = 1;
+  if (closingSection) {
+    const r = closingSection.getBoundingClientRect();
+    closing = smoothstep(clamp01((vh * 1.02 - r.top) / (vh * 0.46)));
+  }
+
+  return { sy, heroP, statementP, statementFloat, cardTargets, lead, acc, closing };
+}
+
+function applyMotionState(sy) {
   // 1. Subtle Hero Parallax & Lift
-  if (heroReelEl) {
-    const heroH = heroReelEl.offsetHeight || vh;
-    const heroP = clamp01(sy / heroH);
-    if (heroSlidesEl) {
-      heroSlidesEl.style.transform = `translate3d(0, ${(heroP * 40).toFixed(2)}px, 0)`;
-    }
-    if (heroBrandLockup && sy > 2) {
-      heroBrandLockup.style.animation = 'none';
-      heroBrandLockup.style.opacity = (1 - heroP * 0.72).toFixed(3);
-      heroBrandLockup.style.transform = `translate3d(0, ${(-heroP * 24).toFixed(2)}px, 0)`;
-    } else if (heroBrandLockup && sy <= 2 && heroBrandLockup.style.animation === 'none') {
-      heroBrandLockup.style.opacity = '1';
-      heroBrandLockup.style.transform = 'translate3d(0, 0, 0)';
-    }
+  if (heroSlidesEl) {
+    heroSlidesEl.style.transform = `translate3d(0, ${(motionState.heroP * 36).toFixed(2)}px, 0)`;
+  }
+  if (heroBrandLockup && sy > 2) {
+    heroBrandLockup.style.animation = 'none';
+    heroBrandLockup.style.opacity = (1 - motionState.heroP * 0.7).toFixed(3);
+    heroBrandLockup.style.transform = `translate3d(0, ${(-motionState.heroP * 22).toFixed(2)}px, 0)`;
+  } else if (heroBrandLockup && sy <= 2 && heroBrandLockup.style.animation === 'none') {
+    heroBrandLockup.style.opacity = '1';
+    heroBrandLockup.style.transform = 'translate3d(0, 0, 0)';
   }
 
-  // 2. Statement Character-by-Character Scroll Illumination
-  if (scrubChars.length > 0 && statementHeadline) {
-    const rect = statementHeadline.getBoundingClientRect();
+  // 2. Statement Character-by-Character Illumination (Pure Opacity, Wide Soft Wave)
+  if (statementHeadline) {
+    const blockLift = (1 - motionState.statementFloat) * 12;
+    statementHeadline.style.transform = `translate3d(0, ${blockLift.toFixed(2)}px, 0)`;
+  }
+  if (scrubChars.length > 0) {
     const total = scrubChars.length;
-    const span = vh * 0.56 + rect.height * 0.35;
-    const progress = clamp01((vh * 0.9 - rect.top) / span);
-    const feather = 0.1;
+    const progress = motionState.statementP;
+    const feather = 0.28;
 
     for (let i = 0; i < total; i += 1) {
       const charStart = (i / total) * (1 - feather);
       const local = smoothstep(clamp01((progress - charStart) / feather));
-      const ch = scrubChars[i];
-      ch.style.opacity = (0.14 + 0.86 * local).toFixed(3);
-      ch.style.transform = `translate3d(0, ${((1 - local) * 4).toFixed(2)}px, 0)`;
+      scrubChars[i].style.opacity = (0.16 + 0.84 * local).toFixed(3);
     }
   }
 
-  // 3. Mosaic Cards — Fade In Scrolling Down, Fade Out Scrolling Back Up + Inner Parallax
+  // 3. Portfolio Cards — Dreamy Glide Fade-In / Fade-Out + Damped Inner Parallax
   for (let i = 0; i < projectControllers.length; i += 1) {
     const { card, framesWrap } = projectControllers[i];
-    const rect = card.getBoundingClientRect();
-    const enter = smoothstep(clamp01((vh * 0.99 - rect.top) / (vh * 0.3)));
-    const opacity = 0.08 + 0.92 * enter;
-    const lift = (1 - enter) * 26;
-    const scale = 0.986 + 0.014 * enter;
+    const st = motionState.cards[i];
+    if (!st) continue;
+
+    const opacity = 0.2 + 0.8 * st.enter;
+    const lift = (1 - st.enter) * 18;
+    const scale = 0.992 + 0.008 * st.enter;
 
     card.style.opacity = opacity.toFixed(3);
     card.style.transform = `translate3d(0, ${lift.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
 
     if (framesWrap) {
-      const travel = clamp01((vh - rect.top) / (vh + rect.height));
-      const parallaxY = (travel - 0.5) * -22;
+      const parallaxY = (st.travel - 0.5) * -18;
       framesWrap.style.transform = `translate3d(0, ${parallaxY.toFixed(2)}px, 0)`;
     }
   }
 
-  // 4. Accordion Lead & Rows — Subtle Fade In / Fade Out
+  // 4. Accordion Lead & Rows — Soft Fade In / Fade Out
   if (disciplinesLeadEl) {
-    const rect = disciplinesLeadEl.getBoundingClientRect();
-    const e = smoothstep(clamp01((vh * 0.96 - rect.top) / (vh * 0.22)));
-    disciplinesLeadEl.style.opacity = (0.14 + 0.86 * e).toFixed(3);
-    disciplinesLeadEl.style.transform = `translate3d(0, ${((1 - e) * 14).toFixed(2)}px, 0)`;
+    const e = motionState.lead;
+    disciplinesLeadEl.style.opacity = (0.2 + 0.8 * e).toFixed(3);
+    disciplinesLeadEl.style.transform = `translate3d(0, ${((1 - e) * 12).toFixed(2)}px, 0)`;
   }
 
   for (let i = 0; i < accItemEls.length; i += 1) {
-    const item = accItemEls[i];
-    const rect = item.getBoundingClientRect();
-    const e = smoothstep(clamp01((vh * 0.97 - rect.top) / (vh * 0.22)));
-    item.style.opacity = (0.12 + 0.88 * e).toFixed(3);
-    item.style.transform = `translate3d(0, ${((1 - e) * 16).toFixed(2)}px, 0)`;
+    const e = motionState.acc[i];
+    accItemEls[i].style.opacity = (0.2 + 0.8 * e).toFixed(3);
+    accItemEls[i].style.transform = `translate3d(0, ${((1 - e) * 14).toFixed(2)}px, 0)`;
   }
 
-  // 5. Closing Invitation — Gentle Glide
+  // 5. Closing Section — Soft Glide
   if (closingSection) {
-    const rect = closingSection.getBoundingClientRect();
-    const e = smoothstep(clamp01((vh * 0.96 - rect.top) / (vh * 0.26)));
-    closingSection.style.opacity = (0.14 + 0.86 * e).toFixed(3);
-    closingSection.style.transform = `translate3d(0, ${((1 - e) * 20).toFixed(2)}px, 0)`;
+    const e = motionState.closing;
+    closingSection.style.opacity = (0.2 + 0.8 * e).toFixed(3);
+    closingSection.style.transform = `translate3d(0, ${((1 - e) * 16).toFixed(2)}px, 0)`;
   }
 }
 
-function scheduleScrollEffects() {
-  if (!scrollRafPending) {
-    scrollRafPending = true;
-    requestAnimationFrame(updateScrollEffects);
+function stepMotion(now) {
+  const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 1 / 60;
+  lastFrameTime = now;
+
+  ensureCardStateLength();
+  const t = readScrollTargets();
+  const kText = 1 - Math.exp(-5.4 * dt);
+  const kCard = 1 - Math.exp(-5.0 * dt);
+  const kHero = 1 - Math.exp(-7.5 * dt);
+
+  let moving = false;
+  const lerpVal = (cur, target, k) => {
+    const diff = target - cur;
+    if (Math.abs(diff) > 0.0006) {
+      moving = true;
+      return cur + diff * k;
+    }
+    return target;
+  };
+
+  motionState.heroP = lerpVal(motionState.heroP, t.heroP, kHero);
+  motionState.statementP = lerpVal(motionState.statementP, t.statementP, kText);
+  motionState.statementFloat = lerpVal(motionState.statementFloat, t.statementFloat, kText);
+  motionState.lead = lerpVal(motionState.lead, t.lead, kCard);
+  motionState.closing = lerpVal(motionState.closing, t.closing, kCard);
+
+  for (let i = 0; i < t.cardTargets.length; i += 1) {
+    motionState.cards[i].enter = lerpVal(motionState.cards[i].enter, t.cardTargets[i].enter, kCard);
+    motionState.cards[i].travel = lerpVal(motionState.cards[i].travel, t.cardTargets[i].travel, kCard);
+  }
+
+  for (let i = 0; i < t.acc.length; i += 1) {
+    motionState.acc[i] = lerpVal(motionState.acc[i], t.acc[i], kCard);
+  }
+
+  applyMotionState(t.sy);
+
+  if (moving) {
+    motionRaf = requestAnimationFrame(stepMotion);
+  } else {
+    motionRaf = null;
+    lastFrameTime = 0;
   }
 }
 
-window.addEventListener('scroll', scheduleScrollEffects, { passive: true });
-window.addEventListener('resize', scheduleScrollEffects, { passive: true });
+function updateScrollEffects(snap = false) {
+  if (prefersReducedMotion) {
+    scrubChars.forEach((ch) => {
+      ch.style.opacity = '1';
+    });
+    return;
+  }
+
+  ensureCardStateLength();
+  if (snap) {
+    const t = readScrollTargets();
+    motionState.heroP = t.heroP;
+    motionState.statementP = t.statementP;
+    motionState.statementFloat = t.statementFloat;
+    motionState.lead = t.lead;
+    motionState.closing = t.closing;
+    for (let i = 0; i < t.cardTargets.length; i += 1) {
+      motionState.cards[i].enter = t.cardTargets[i].enter;
+      motionState.cards[i].travel = t.cardTargets[i].travel;
+    }
+    for (let i = 0; i < t.acc.length; i += 1) {
+      motionState.acc[i] = t.acc[i];
+    }
+    applyMotionState(t.sy);
+    return;
+  }
+
+  if (!motionRaf) {
+    lastFrameTime = 0;
+    motionRaf = requestAnimationFrame(stepMotion);
+  }
+}
+
+window.addEventListener('scroll', () => updateScrollEffects(false), { passive: true });
+window.addEventListener('resize', () => updateScrollEffects(false), { passive: true });
 
 // Weightless Damped Inertia Scroll (Fine-Pointer Desktop Only; Mobile Uses Native Momentum)
 function initSmoothDesktopScroll() {
@@ -1127,21 +1242,25 @@ function initSmoothDesktopScroll() {
   let currentY = window.scrollY;
   let targetY = window.scrollY;
   let animating = false;
+  let prevTime = 0;
 
   function maxScrollY() {
     return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   }
 
-  function step() {
+  function step(now) {
+    const dt = prevTime ? Math.min((now - prevTime) / 1000, 0.05) : 1 / 60;
+    prevTime = now;
     const diff = targetY - currentY;
     if (Math.abs(diff) < 0.35) {
       currentY = targetY;
       window.scrollTo(0, currentY);
       animating = false;
-      updateScrollEffects();
+      prevTime = 0;
       return;
     }
-    currentY += diff * 0.085;
+    const k = 1 - Math.exp(-5.8 * dt);
+    currentY += diff * k;
     window.scrollTo(0, currentY);
     requestAnimationFrame(step);
   }
@@ -1156,9 +1275,10 @@ function initSmoothDesktopScroll() {
         targetY = window.scrollY;
       }
       const delta = e.deltaMode === 1 ? e.deltaY * 28 : e.deltaY;
-      targetY = Math.max(0, Math.min(maxScrollY(), targetY + delta * 0.78));
+      targetY = Math.max(0, Math.min(maxScrollY(), targetY + delta * 0.74));
       if (!animating) {
         animating = true;
+        prevTime = 0;
         requestAnimationFrame(step);
       }
     },
@@ -1184,6 +1304,7 @@ function initSmoothDesktopScroll() {
       targetY = 0;
       if (!animating) {
         animating = true;
+        prevTime = 0;
         requestAnimationFrame(step);
       }
     });
@@ -1194,5 +1315,5 @@ function initSmoothDesktopScroll() {
 initHeroReel();
 applyLanguage('pt');
 updateCtaVisibility();
-updateScrollEffects();
+updateScrollEffects(true);
 initSmoothDesktopScroll();
