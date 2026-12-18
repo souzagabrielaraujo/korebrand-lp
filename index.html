@@ -22,7 +22,7 @@
   />
   <meta property="og:image" content="https://souzagabrielaraujo.github.io/korebrand-lp/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="./styles.css?v=20261218f" />
+  <link rel="stylesheet" href="./styles.css?v=20261218g" />
 </head>
 <body>
   <!-- Enlarged K&CO. (Lexend) with negative mix-blend-mode: difference directly on body -->
@@ -59,10 +59,10 @@
   </div>
 
   <main id="top">
-    <!-- 1. Full-Bleed Crisp Video-Slide Hero + Static Kore&co Lockup -->
+    <!-- 1. Full-Bleed Crisp Video-Slide Hero + Large Lexend Kore&co. Lockup -->
     <section class="hero-reel" id="heroReel" aria-label="Showreel Kore Brands">
       <div class="hero-reel__slides" id="heroSlides"></div>
-      <div class="hero-brand-lockup" aria-label="Kore&co">Kore&amp;co</div>
+      <div class="hero-brand-lockup" aria-label="Kore&co.">Kore&amp;co.</div>
     </section>
 
     <!-- 2. Centered Single-Sentence Statement (Helvetica Now Display Regular) -->
@@ -75,9 +75,14 @@
       <div class="mosaic-grid" id="wideProjectsStack"></div>
     </section>
 
-    <!-- 4. Clean Accordion List: Branding, Strategy, Performance, Development -->
-    <section class="disciplines-section" id="disciplinas" aria-label="Frentes de atuação">
-      <div class="accordion-list" id="accordionList">
+    <!-- 4. Split 30/70 Accordion List: "O que fazemos" + Branding, Strategy, Performance, Development -->
+    <section class="disciplines-section" id="disciplinas" aria-label="O que fazemos">
+      <div class="disciplines-layout">
+        <div class="disciplines-lead">
+          <h2 class="disciplines-heading" data-i18n="whatWeDo">O que fazemos</h2>
+        </div>
+
+        <div class="accordion-list" id="accordionList">
         <div class="acc-item" data-disc-key="Branding">
           <button type="button" class="acc-trigger" aria-expanded="false">
             <span class="acc-title">Branding</span>
@@ -160,6 +165,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -303,6 +309,6 @@
   <div class="project-cursor-pill" id="projectCursorPill" aria-hidden="true" data-i18n="viewProject">Ver projeto</div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=20261218f"></script>
+  <script src="./app.js?v=20261218g"></script>
 </body>
 </html>

@@ -16,6 +16,7 @@ const I18N = {
   pt: {
     htmlLang: 'pt-BR',
     ctaStart: 'Iniciar projeto',
+    whatWeDo: 'O que fazemos',
     statementLead: 'Criamos soluções em branding, estratégia e desenvolvimento para resolver desafios reais —',
     statementMuted: 'elevando o valor do produto e o VGV.',
     closingHeadline: 'Vamos construir o próximo lançamento?',
@@ -66,6 +67,7 @@ const I18N = {
   en: {
     htmlLang: 'en',
     ctaStart: 'Start a project',
+    whatWeDo: 'What we do',
     statementLead: 'We craft branding, strategy, and development solutions for real business challenges —',
     statementMuted: 'elevating product value and GDV.',
     closingHeadline: 'Ready to shape your next launch?',
@@ -116,6 +118,7 @@ const I18N = {
   es: {
     htmlLang: 'es',
     ctaStart: 'Iniciar proyecto',
+    whatWeDo: 'Lo que hacemos',
     statementLead: 'Creamos soluciones en branding, estrategia y desarrollo para resolver desafíos reales —',
     statementMuted: 'elevando el valor del producto y el VGV.',
     closingHeadline: '¿Construimos el próximo lanzamiento?',
