@@ -87,7 +87,9 @@
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
   --container-max: 1580px;
   --header-inset: clamp(28px, 6.5vw, 96px);
+  --header-chrome-inset: clamp(48px, 8.8vw, 138px);
   --chrome-x: max(var(--header-inset), calc((100% - var(--container-max)) / 2 + var(--header-inset)));
+  --header-chrome-x: max(var(--header-chrome-inset), calc((100% - var(--container-max)) / 2 + var(--header-chrome-inset)));
 }
 
 /* White Version Tokens (Polestar × Work & Co Editorial Alabaster) */
@@ -137,7 +139,6 @@ html {
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: 16px;
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.35s ease, color 0.35s ease;
@@ -182,7 +183,7 @@ img, video {
 .site-brand-fixed {
   position: fixed;
   top: clamp(26px, 3vw, 40px);
-  left: var(--chrome-x);
+  left: var(--header-chrome-x);
   z-index: 50;
   font-family: var(--font-logo);
   font-size: clamp(24px, 2.5vw, 32px);
@@ -201,7 +202,7 @@ img, video {
 .header-right-fixed {
   position: fixed;
   top: clamp(22px, 2.8vw, 36px);
-  right: var(--chrome-x);
+  right: var(--header-chrome-x);
   z-index: 50;
   display: flex;
   align-items: center;
@@ -388,8 +389,8 @@ img, video {
 
 .hero-brand-lockup {
   position: absolute;
-  left: var(--chrome-x);
-  bottom: clamp(24px, 4vh, 48px);
+  left: clamp(18px, 3vw, 44px);
+  bottom: clamp(14px, 2.4vh, 30px);
   z-index: 4;
   font-family: var(--font-logo);
   font-size: clamp(5.2rem, 14.2vw, 13.4rem);
@@ -400,6 +401,7 @@ img, video {
   text-shadow: 0 4px 28px rgba(0, 0, 0, 0.24);
   white-space: nowrap;
   user-select: none;
+  will-change: transform, opacity;
   opacity: 0;
   transform: translateY(18px);
   animation: kcoEnter 0.95s var(--ease-expo) 0.08s forwards;
@@ -413,11 +415,11 @@ img, video {
 }
 
 /* ==========================================================================
-   Section 2: Centered Statement (Helvetica Now Display Regular)
+   Section 2: Centered Statement — Smooth Scroll-Scrubbed Character Reveal
    ========================================================================== */
 .statement-section {
   background: var(--scene-bg);
-  padding: clamp(110px, 14vh, 190px) var(--header-inset) clamp(88px, 11vh, 150px);
+  padding: clamp(120px, 16vh, 210px) var(--header-inset) clamp(96px, 12vh, 165px);
   display: flex;
   justify-content: center;
   text-align: center;
@@ -428,7 +430,7 @@ img, video {
   font-family: var(--font-sans);
   font-size: clamp(1.55rem, 3.05vw, 2.75rem);
   font-weight: 400;
-  line-height: 1.22;
+  line-height: 1.24;
   letter-spacing: -0.028em;
   color: var(--text-primary);
 }
@@ -437,16 +439,16 @@ img, video {
   color: var(--text-muted);
 }
 
-.reveal-word {
+.char-word {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.72s var(--ease-expo), transform 0.82s var(--ease-expo);
+  white-space: nowrap;
 }
 
-.statement-section.is-visible .reveal-word {
-  opacity: 1;
-  transform: translateY(0);
+.scrub-char {
+  display: inline-block;
+  opacity: 0.14;
+  transform: translateY(4px);
+  will-change: opacity, transform;
 }
 
 /* ==========================================================================
@@ -454,7 +456,7 @@ img, video {
    12-Column Asymmetric Rhythm with Uniform Horizontal & Vertical Spacing
    ========================================================================== */
 .projects-section {
-  max-width: 1580px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 var(--header-inset);
 }
@@ -474,6 +476,10 @@ img, video {
   background: var(--surface-1);
   cursor: pointer;
   isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  will-change: transform, opacity;
 }
 
 /* Flush zero-hole editorial rhythm: 7/5 → 5/7 → 6/6 with identical 14px gutters */
@@ -486,8 +492,9 @@ img, video {
 
 .wide-project__frames {
   position: absolute;
-  inset: 0;
+  inset: -5% 0;
   z-index: 1;
+  will-change: transform;
 }
 
 .wide-project__frame {
@@ -499,6 +506,7 @@ img, video {
   opacity: 0;
   transform: scale(1.035);
   transition: opacity 0.45s ease, transform 0.95s var(--ease-expo);
+  pointer-events: none;
 }
 
 .wide-project__frame.is-active {
@@ -507,8 +515,9 @@ img, video {
   z-index: 2;
 }
 
-.mosaic-card:hover .wide-project__frame.is-active {
-  transform: scale(1.028);
+.mosaic-card:hover .wide-project__frame.is-active,
+.mosaic-card.is-pressed .wide-project__frame.is-active {
+  transform: scale(1.03);
 }
 
 .wide-project__video {
@@ -551,14 +560,22 @@ img, video {
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.35s ease, transform 0.42s var(--ease-expo);
+  pointer-events: none;
 }
 
-.mosaic-card:hover .wide-project__scrim,
+/* Titles ONLY appear on desktop hover, keyboard focus, or explicit touch hold (.is-pressed) */
+@media (hover: hover) {
+  .mosaic-card:hover .wide-project__scrim,
+  .mosaic-card:hover .wide-project__bottom {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .mosaic-card:focus-visible .wide-project__scrim,
-.mosaic-card.is-in-focus .wide-project__scrim,
-.mosaic-card:hover .wide-project__bottom,
+.mosaic-card.is-pressed .wide-project__scrim,
 .mosaic-card:focus-visible .wide-project__bottom,
-.mosaic-card.is-in-focus .wide-project__bottom {
+.mosaic-card.is-pressed .wide-project__bottom {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1309,6 +1326,7 @@ img, video {
 @media (max-width: 860px) {
   :root {
     --header-inset: 14px;
+    --header-chrome-inset: 22px;
   }
 
   .project-sheet__editorial {
@@ -1325,23 +1343,19 @@ img, video {
   }
 
   .mosaic-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     grid-auto-rows: auto;
-    gap: 8px;
+    gap: 10px;
   }
 
   .mosaic-card--1,
-  .mosaic-card--4 {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 10;
-  }
-
   .mosaic-card--2,
   .mosaic-card--3,
+  .mosaic-card--4,
   .mosaic-card--5,
   .mosaic-card--6 {
-    grid-column: span 1;
-    aspect-ratio: 4 / 5;
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
   }
 
   .disciplines-layout {
@@ -1355,17 +1369,17 @@ img, video {
   }
 
   .wide-project__bottom {
-    left: 14px;
-    right: 14px;
-    bottom: 14px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
   }
 
   .wide-project__title {
-    font-size: 1rem;
+    font-size: 1.15rem;
   }
 
   .wide-project__meta {
-    font-size: 11.5px;
+    font-size: 12.5px;
   }
 }
 
@@ -1394,12 +1408,12 @@ img, video {
 
   .hero-brand-lockup {
     left: var(--header-inset);
-    right: var(--header-inset);
-    bottom: 20px;
-    font-size: 19.2vw;
+    right: auto;
+    bottom: 14px;
+    font-size: 19vw;
     line-height: 0.88;
     letter-spacing: -0.05em;
-    text-align: center;
+    text-align: left;
   }
 
   .statement-section {

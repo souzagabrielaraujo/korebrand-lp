@@ -17,7 +17,7 @@ const I18N = {
     htmlLang: 'pt-BR',
     ctaStart: 'Iniciar projeto',
     whatWeDo: 'O que fazemos',
-    statementLead: 'Criamos soluções em branding, estratégia e desenvolvimento para resolver desafios reais —',
+    statementLead: 'Criamos soluções em branding, estratégia e desenvolvimento para resolver desafios reais,',
     statementMuted: 'elevando o valor do produto e o VGV.',
     closingHeadline: 'Vamos construir o próximo lançamento?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
@@ -68,7 +68,7 @@ const I18N = {
     htmlLang: 'en',
     ctaStart: 'Start a project',
     whatWeDo: 'What we do',
-    statementLead: 'We craft branding, strategy, and development solutions for real business challenges —',
+    statementLead: 'We craft branding, strategy, and development solutions for real business challenges,',
     statementMuted: 'elevating product value and GDV.',
     closingHeadline: 'Ready to shape your next launch?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
@@ -119,7 +119,7 @@ const I18N = {
     htmlLang: 'es',
     ctaStart: 'Iniciar proyecto',
     whatWeDo: 'Lo que hacemos',
-    statementLead: 'Creamos soluciones en branding, estrategia y desarrollo para resolver desafíos reales —',
+    statementLead: 'Creamos soluciones en branding, estrategia y desarrollo para resolver desafíos reales,',
     statementMuted: 'elevando el valor del producto y el VGV.',
     closingHeadline: '¿Construimos el próximo lanzamiento?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
@@ -386,18 +386,18 @@ function initHeroReel() {
 }
 
 /* ==========================================================================
-   2. Centered Statement Word Reveal (Re-runs Cleanly on Language Switch)
+   2. Centered Statement — Smooth Scroll-Scrubbed Character Reveal
    ========================================================================== */
 const statementSection = document.getElementById('statementSection');
 const statementHeadline = document.getElementById('statementHeadline');
-let statementVisible = false;
+let scrubChars = [];
 
 function renderStatement() {
   const dict = I18N[currentLang];
   statementHeadline.innerHTML = `${dict.statementLead} <span class="muted-span">${dict.statementMuted}</span>`;
+  scrubChars = [];
 
-  let wordIndex = 0;
-  function wrapTextNodes(node) {
+  function wrapChars(node) {
     if (node.nodeType === Node.TEXT_NODE) {
       const parts = node.textContent.split(/(\s+)/);
       const frag = document.createDocumentFragment();
@@ -406,40 +406,27 @@ function renderStatement() {
         if (/^\s+$/.test(part)) {
           frag.appendChild(document.createTextNode(part));
         } else {
-          const span = document.createElement('span');
-          span.className = 'reveal-word';
-          span.style.transitionDelay = `${Math.min(wordIndex * 24, 480)}ms`;
-          span.textContent = part;
-          wordIndex += 1;
-          frag.appendChild(span);
+          const wordWrap = document.createElement('span');
+          wordWrap.className = 'char-word';
+          for (const ch of Array.from(part)) {
+            const cSpan = document.createElement('span');
+            cSpan.className = 'scrub-char';
+            cSpan.textContent = ch;
+            wordWrap.appendChild(cSpan);
+            scrubChars.push(cSpan);
+          }
+          frag.appendChild(wordWrap);
         }
       });
       node.parentNode.replaceChild(frag, node);
     } else if (node.nodeType === Node.ELEMENT_NODE) {
-      Array.from(node.childNodes).forEach(wrapTextNodes);
+      Array.from(node.childNodes).forEach(wrapChars);
     }
   }
 
-  wrapTextNodes(statementHeadline);
-  if (statementVisible) {
-    statementSection.classList.remove('is-visible');
-    requestAnimationFrame(() => statementSection.classList.add('is-visible'));
-  }
+  wrapChars(statementHeadline);
+  if (typeof updateScrollEffects === 'function') updateScrollEffects();
 }
-
-const statementObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        statementVisible = true;
-        entry.target.classList.add('is-visible');
-        statementObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.2 }
-);
-statementObserver.observe(statementSection);
 
 /* ==========================================================================
    3. Accordion List (All Start Closed)
@@ -462,20 +449,15 @@ document.querySelectorAll('#accordionList .acc-trigger').forEach((trigger) => {
 });
 
 /* ==========================================================================
-   4. Full-Bleed Projects (Desktop Hover Swap + Mobile Scroll-Focus Reveal)
+   4. Projects Mosaic (Desktop Hover Swap + Mobile Hold-Only Reveal)
    ========================================================================== */
 const wideProjectsStack = document.getElementById('wideProjectsStack');
 const projectCursorPill = document.getElementById('projectCursorPill');
-let mobileFocusObserver = null;
 const projectControllers = [];
 
 function clearProjectTimers() {
   projectControllers.forEach((ctrl) => ctrl.stop());
   projectControllers.length = 0;
-  if (mobileFocusObserver) {
-    mobileFocusObserver.disconnect();
-    mobileFocusObserver = null;
-  }
 }
 
 function renderWideProjects() {
@@ -517,6 +499,7 @@ function renderWideProjects() {
       </div>
     `;
 
+    const framesWrap = card.querySelector('.wide-project__frames');
     const frameEls = card.querySelectorAll('.wide-project__frame');
     const videoEl = card.querySelector('.wide-project__video');
     let activeFrame = 0;
@@ -552,7 +535,7 @@ function renderWideProjects() {
       setFrame(0);
     }
 
-    projectControllers.push({ card, start: startPreview, stop: stopPreview });
+    projectControllers.push({ card, framesWrap, start: startPreview, stop: stopPreview });
 
     if (!isTouchOnly) {
       card.addEventListener('mouseenter', () => {
@@ -567,9 +550,75 @@ function renderWideProjects() {
         stopPreview();
         if (projectCursorPill) projectCursorPill.classList.remove('is-visible');
       });
+    } else {
+      // Touch: photos stay pure while scrolling; title & swap appear ONLY while holding finger on card
+      let holdTimer = null;
+      let startX = 0;
+      let startY = 0;
+      let suppressNextClick = false;
+
+      card.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          const t = e.touches[0];
+          startX = t.clientX;
+          startY = t.clientY;
+          suppressNextClick = false;
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(() => {
+            suppressNextClick = true;
+            card.classList.add('is-pressed');
+            startPreview(true);
+          }, 160);
+        },
+        { passive: true }
+      );
+
+      card.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!holdTimer && !card.classList.contains('is-pressed')) return;
+          const t = e.touches[0];
+          if (Math.hypot(t.clientX - startX, t.clientY - startY) > 8) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+            if (card.classList.contains('is-pressed')) {
+              card.classList.remove('is-pressed');
+              stopPreview();
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      const endHold = () => {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        if (card.classList.contains('is-pressed')) {
+          card.classList.remove('is-pressed');
+          stopPreview();
+        }
+      };
+
+      card.addEventListener('touchend', endHold, { passive: true });
+      card.addEventListener('touchcancel', endHold, { passive: true });
+      card.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      card.addEventListener('click', (e) => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          e.preventDefault();
+          return;
+        }
+        openProjectSheet(idx);
+      });
     }
 
-    card.addEventListener('click', () => openProjectSheet(idx));
+    if (!isTouchOnly) {
+      card.addEventListener('click', () => openProjectSheet(idx));
+    }
+
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -580,27 +629,7 @@ function renderWideProjects() {
     wideProjectsStack.appendChild(card);
   });
 
-  // On touch/mobile: keep photos clean, revealing title & gentle slide ONLY on the project centered in viewport
-  if (isTouchOnly) {
-    mobileFocusObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const ctrl = projectControllers.find((c) => c.card === entry.target);
-          if (!ctrl) return;
-          if (entry.isIntersecting) {
-            ctrl.card.classList.add('is-in-focus');
-            ctrl.start(false);
-          } else {
-            ctrl.card.classList.remove('is-in-focus');
-            ctrl.stop();
-          }
-        });
-      },
-      { rootMargin: '-28% 0px -28% 0px', threshold: 0.25 }
-    );
-
-    projectControllers.forEach((ctrl) => mobileFocusObserver.observe(ctrl.card));
-  }
+  if (typeof updateScrollEffects === 'function') updateScrollEffects();
 }
 
 /* ==========================================================================
@@ -972,7 +1001,198 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+/* ==========================================================================
+   10. Restrained Scroll Choreography & Weightless Smooth Desktop Scroll
+   ========================================================================== */
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroReelEl = document.getElementById('heroReel');
+const heroBrandLockup = document.querySelector('.hero-brand-lockup');
+const disciplinesLeadEl = document.querySelector('.disciplines-lead');
+const accItemEls = Array.from(document.querySelectorAll('#accordionList .acc-item'));
+let scrollRafPending = false;
+
+function clamp01(v) {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+
+function smoothstep(t) {
+  return t * t * (3 - 2 * t);
+}
+
+function updateScrollEffects() {
+  scrollRafPending = false;
+  const vh = window.innerHeight || 800;
+  const sy = window.scrollY || 0;
+
+  if (prefersReducedMotion) {
+    scrubChars.forEach((ch) => {
+      ch.style.opacity = '1';
+      ch.style.transform = 'none';
+    });
+    return;
+  }
+
+  // 1. Subtle Hero Parallax & Lift
+  if (heroReelEl) {
+    const heroH = heroReelEl.offsetHeight || vh;
+    const heroP = clamp01(sy / heroH);
+    if (heroSlidesEl) {
+      heroSlidesEl.style.transform = `translate3d(0, ${(heroP * 40).toFixed(2)}px, 0)`;
+    }
+    if (heroBrandLockup && sy > 2) {
+      heroBrandLockup.style.animation = 'none';
+      heroBrandLockup.style.opacity = (1 - heroP * 0.72).toFixed(3);
+      heroBrandLockup.style.transform = `translate3d(0, ${(-heroP * 24).toFixed(2)}px, 0)`;
+    } else if (heroBrandLockup && sy <= 2 && heroBrandLockup.style.animation === 'none') {
+      heroBrandLockup.style.opacity = '1';
+      heroBrandLockup.style.transform = 'translate3d(0, 0, 0)';
+    }
+  }
+
+  // 2. Statement Character-by-Character Scroll Illumination
+  if (scrubChars.length > 0 && statementHeadline) {
+    const rect = statementHeadline.getBoundingClientRect();
+    const total = scrubChars.length;
+    const span = vh * 0.56 + rect.height * 0.35;
+    const progress = clamp01((vh * 0.9 - rect.top) / span);
+    const feather = 0.1;
+
+    for (let i = 0; i < total; i += 1) {
+      const charStart = (i / total) * (1 - feather);
+      const local = smoothstep(clamp01((progress - charStart) / feather));
+      const ch = scrubChars[i];
+      ch.style.opacity = (0.14 + 0.86 * local).toFixed(3);
+      ch.style.transform = `translate3d(0, ${((1 - local) * 4).toFixed(2)}px, 0)`;
+    }
+  }
+
+  // 3. Mosaic Cards — Fade In Scrolling Down, Fade Out Scrolling Back Up + Inner Parallax
+  for (let i = 0; i < projectControllers.length; i += 1) {
+    const { card, framesWrap } = projectControllers[i];
+    const rect = card.getBoundingClientRect();
+    const enter = smoothstep(clamp01((vh * 0.99 - rect.top) / (vh * 0.3)));
+    const opacity = 0.08 + 0.92 * enter;
+    const lift = (1 - enter) * 26;
+    const scale = 0.986 + 0.014 * enter;
+
+    card.style.opacity = opacity.toFixed(3);
+    card.style.transform = `translate3d(0, ${lift.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+
+    if (framesWrap) {
+      const travel = clamp01((vh - rect.top) / (vh + rect.height));
+      const parallaxY = (travel - 0.5) * -22;
+      framesWrap.style.transform = `translate3d(0, ${parallaxY.toFixed(2)}px, 0)`;
+    }
+  }
+
+  // 4. Accordion Lead & Rows — Subtle Fade In / Fade Out
+  if (disciplinesLeadEl) {
+    const rect = disciplinesLeadEl.getBoundingClientRect();
+    const e = smoothstep(clamp01((vh * 0.96 - rect.top) / (vh * 0.22)));
+    disciplinesLeadEl.style.opacity = (0.14 + 0.86 * e).toFixed(3);
+    disciplinesLeadEl.style.transform = `translate3d(0, ${((1 - e) * 14).toFixed(2)}px, 0)`;
+  }
+
+  for (let i = 0; i < accItemEls.length; i += 1) {
+    const item = accItemEls[i];
+    const rect = item.getBoundingClientRect();
+    const e = smoothstep(clamp01((vh * 0.97 - rect.top) / (vh * 0.22)));
+    item.style.opacity = (0.12 + 0.88 * e).toFixed(3);
+    item.style.transform = `translate3d(0, ${((1 - e) * 16).toFixed(2)}px, 0)`;
+  }
+
+  // 5. Closing Invitation — Gentle Glide
+  if (closingSection) {
+    const rect = closingSection.getBoundingClientRect();
+    const e = smoothstep(clamp01((vh * 0.96 - rect.top) / (vh * 0.26)));
+    closingSection.style.opacity = (0.14 + 0.86 * e).toFixed(3);
+    closingSection.style.transform = `translate3d(0, ${((1 - e) * 20).toFixed(2)}px, 0)`;
+  }
+}
+
+function scheduleScrollEffects() {
+  if (!scrollRafPending) {
+    scrollRafPending = true;
+    requestAnimationFrame(updateScrollEffects);
+  }
+}
+
+window.addEventListener('scroll', scheduleScrollEffects, { passive: true });
+window.addEventListener('resize', scheduleScrollEffects, { passive: true });
+
+// Weightless Damped Inertia Scroll (Fine-Pointer Desktop Only; Mobile Uses Native Momentum)
+function initSmoothDesktopScroll() {
+  if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+
+  let currentY = window.scrollY;
+  let targetY = window.scrollY;
+  let animating = false;
+
+  function maxScrollY() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function step() {
+    const diff = targetY - currentY;
+    if (Math.abs(diff) < 0.35) {
+      currentY = targetY;
+      window.scrollTo(0, currentY);
+      animating = false;
+      updateScrollEffects();
+      return;
+    }
+    currentY += diff * 0.085;
+    window.scrollTo(0, currentY);
+    requestAnimationFrame(step);
+  }
+
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      if (document.body.classList.contains('modal-open') || e.ctrlKey) return;
+      e.preventDefault();
+      if (!animating) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+      const delta = e.deltaMode === 1 ? e.deltaY * 28 : e.deltaY;
+      targetY = Math.max(0, Math.min(maxScrollY(), targetY + delta * 0.78));
+      if (!animating) {
+        animating = true;
+        requestAnimationFrame(step);
+      }
+    },
+    { passive: false }
+  );
+
+  // Sync smoothly if user drags scrollbar or uses keyboard arrows
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!animating) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    },
+    { passive: true }
+  );
+
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      currentY = window.scrollY;
+      targetY = 0;
+      if (!animating) {
+        animating = true;
+        requestAnimationFrame(step);
+      }
+    });
+  });
+}
+
 // Boot
 initHeroReel();
 applyLanguage('pt');
 updateCtaVisibility();
+updateScrollEffects();
+initSmoothDesktopScroll();
