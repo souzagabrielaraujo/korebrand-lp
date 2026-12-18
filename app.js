@@ -17,6 +17,7 @@ const I18N = {
     htmlLang: 'pt-BR',
     ctaStart: 'Iniciar projeto',
     backLabel: 'Voltar',
+    backPortfolio: 'Voltar ao portfólio',
     whatWeDo: 'O que fazemos',
     heroMicroLead: 'Lançamentos imobiliários',
     statementLead: 'Elevamos a percepção de valor do seu empreendimento para maximizar o VGV',
@@ -70,6 +71,7 @@ const I18N = {
     htmlLang: 'en',
     ctaStart: 'Start a project',
     backLabel: 'Back',
+    backPortfolio: 'Back to portfolio',
     whatWeDo: 'What we do',
     heroMicroLead: 'Real estate launches',
     statementLead: 'We elevate the perceived value of your development to maximize GDV',
@@ -123,6 +125,7 @@ const I18N = {
     htmlLang: 'es',
     ctaStart: 'Iniciar proyecto',
     backLabel: 'Volver',
+    backPortfolio: 'Volver al portafolio',
     whatWeDo: 'Lo que hacemos',
     heroMicroLead: 'Lanzamientos inmobiliarios',
     statementLead: 'Elevamos la percepción de valor de tu desarrollo para maximizar el VGV',
@@ -801,6 +804,8 @@ function openProjectSheet(index) {
 document.getElementById('psCloseBtn').addEventListener('click', () => closeAllModals());
 const psBackBtn = document.getElementById('psBackBtn');
 if (psBackBtn) psBackBtn.addEventListener('click', () => closeAllModals());
+const psBackFootBtn = document.getElementById('psBackFootBtn');
+if (psBackFootBtn) psBackFootBtn.addEventListener('click', () => closeAllModals());
 
 document.getElementById('psNextBtn').addEventListener('click', () => {
   renderProjectSheet(activeProjectIndex + 1);

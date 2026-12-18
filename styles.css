@@ -87,6 +87,7 @@
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
   --container-max: 1580px;
   --header-inset: clamp(28px, 6.5vw, 96px);
+  --content-inset: clamp(36px, 7.2vw, 112px);
   --header-chrome-inset: clamp(48px, 8.8vw, 138px);
   --chrome-x: max(var(--header-inset), calc((100% - var(--container-max)) / 2 + var(--header-inset)));
   --header-chrome-x: max(var(--header-chrome-inset), calc((100% - var(--container-max)) / 2 + var(--header-chrome-inset)));
@@ -479,7 +480,7 @@ img, video {
   max-width: var(--container-max);
   margin: 0 auto;
   background: var(--scene-bg);
-  padding: clamp(130px, 16vh, 215px) var(--header-inset) clamp(110px, 13vh, 180px);
+  padding: clamp(130px, 16vh, 215px) var(--content-inset) clamp(110px, 13vh, 180px);
   display: flex;
   justify-content: flex-start;
   text-align: left;
@@ -659,7 +660,7 @@ img, video {
 .disciplines-section {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(120px, 16vh, 200px) var(--header-inset) clamp(64px, 8vh, 110px);
+  padding: clamp(120px, 16vh, 200px) var(--content-inset) clamp(64px, 8vh, 110px);
 }
 
 .disciplines-layout {
@@ -827,9 +828,9 @@ img, video {
    Section 5: Clean Typographic Closing Invitation + Presence Strip
    ========================================================================== */
 .closing-section {
-  max-width: 1580px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(86px, 11vh, 145px) var(--header-inset) clamp(40px, 6vh, 72px);
+  padding: clamp(86px, 11vh, 145px) var(--content-inset) clamp(40px, 6vh, 72px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -927,9 +928,9 @@ img, video {
    Minimalist Footer + Elastic Bendable Hairline
    ========================================================================== */
 .site-footer {
-  max-width: 1580px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 84px var(--header-inset) 110px;
+  padding: 84px var(--content-inset) 110px;
 }
 
 .bend-line-wrap {
@@ -1323,7 +1324,7 @@ img, video {
 .project-sheet__editorial {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(48px, 6.5vw, 92px) var(--header-inset);
+  padding: clamp(48px, 6.5vw, 92px) var(--content-inset);
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(20px, 4vw, 68px);
@@ -1388,10 +1389,11 @@ img, video {
 .project-sheet__foot {
   max-width: var(--container-max);
   margin: clamp(48px, 6vw, 84px) auto 0;
-  padding: clamp(36px, 4.5vw, 56px) var(--header-inset) clamp(56px, 6vw, 84px);
+  padding: clamp(44px, 5.5vw, 72px) var(--content-inset) clamp(60px, 7vw, 92px);
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 28px;
   border-top: 1px solid var(--border-hairline);
 }
@@ -1399,9 +1401,9 @@ img, video {
 .project-sheet__next-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  text-align: left;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
   transition: opacity 0.2s ease;
 }
 
@@ -1424,9 +1426,10 @@ img, video {
 .project-sheet__next-row {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   font-family: var(--font-sans);
-  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-size: clamp(1.45rem, 2.4vw, 2.2rem);
   font-weight: 500;
   letter-spacing: -0.024em;
   color: var(--text-primary);
@@ -1434,7 +1437,11 @@ img, video {
 }
 
 .project-sheet__foot-cta {
-  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .project-sheet__cta-btn {
@@ -1505,8 +1512,9 @@ img, video {
    ========================================================================== */
 @media (max-width: 860px) {
   :root {
-    --header-inset: 14px;
-    --header-chrome-inset: 22px;
+    --header-inset: 0px;
+    --content-inset: 26px;
+    --header-chrome-inset: 26px;
   }
 
   .project-sheet__editorial {
@@ -1514,18 +1522,24 @@ img, video {
     gap: 16px;
   }
 
+  .project-sheet__gallery {
+    padding: 0;
+    gap: 0;
+  }
+
   .project-sheet__row-pair {
     grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .projects-section {
-    padding: 0 var(--header-inset);
+    padding: 0;
   }
 
   .mosaic-grid {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
-    gap: 10px;
+    gap: 0;
   }
 
   .mosaic-card--1,
@@ -1549,13 +1563,13 @@ img, video {
   }
 
   .wide-project__bottom {
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
+    left: var(--content-inset);
+    right: var(--content-inset);
+    bottom: 20px;
   }
 
   .wide-project__title {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
   }
 
   .wide-project__meta {
@@ -1592,29 +1606,29 @@ img, video {
   }
 
   .hero-brand-lockup {
-    left: var(--header-inset);
+    left: 20px;
     right: auto;
-    bottom: 14px;
-    font-size: 19vw;
+    bottom: 16px;
+    font-size: 18.2vw;
     line-height: 0.88;
     letter-spacing: -0.05em;
     text-align: left;
   }
 
   .statement-section {
-    padding: 96px var(--header-inset) 84px;
+    padding: 96px var(--content-inset) 88px;
   }
 
   .disciplines-section {
-    padding: 76px var(--header-inset) 44px;
+    padding: 84px var(--content-inset) 48px;
   }
 
   .closing-section {
-    padding: 64px var(--header-inset) 32px;
+    padding: 72px var(--content-inset) 36px;
   }
 
   .site-footer {
-    padding: 56px var(--header-inset) 92px;
+    padding: 56px var(--content-inset) 96px;
   }
 
   .acc-content {
@@ -1634,7 +1648,7 @@ img, video {
   }
 
   .project-sheet__topbar {
-    padding: 16px var(--header-chrome-x);
+    padding: 16px var(--header-chrome-inset);
   }
 
   .project-sheet__back,
@@ -1652,17 +1666,20 @@ img, video {
   }
 
   .project-sheet__editorial {
-    padding: 36px var(--header-inset);
+    padding: 44px var(--content-inset);
   }
 
   .project-sheet__foot {
-    flex-direction: column;
-    align-items: stretch;
+    padding: 44px var(--content-inset) 64px;
     gap: 24px;
-    padding: 32px var(--header-inset) 52px;
   }
 
-  .project-sheet__foot-cta,
+  .project-sheet__foot-cta {
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+  }
+
   .project-sheet__cta-btn {
     width: 100%;
   }
