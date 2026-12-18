@@ -17,8 +17,9 @@ const I18N = {
     htmlLang: 'pt-BR',
     ctaStart: 'Iniciar projeto',
     whatWeDo: 'O que fazemos',
-    statementLead: 'Criamos soluções em branding, estratégia e desenvolvimento para resolver desafios reais,',
-    statementMuted: 'elevando a perspectiva de valor do produto e aumentando o VGV.',
+    heroMicroLead: 'Lançamentos imobiliários',
+    statementLead: 'Elevamos a percepção de valor do seu empreendimento para maximizar o VGV',
+    statementMuted: 'com uma metodologia completa de lançamento imobiliário.',
     closingHeadline: 'Vamos construir o próximo lançamento?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
     footerOrigin: 'São Paulo · Brasil',
@@ -68,8 +69,9 @@ const I18N = {
     htmlLang: 'en',
     ctaStart: 'Start a project',
     whatWeDo: 'What we do',
-    statementLead: 'We craft branding, strategy, and development solutions for real business challenges,',
-    statementMuted: 'elevating perceived product value and increasing GDV.',
+    heroMicroLead: 'Real estate launches',
+    statementLead: 'We elevate the perceived value of your development to maximize GDV',
+    statementMuted: 'through a complete real estate launch methodology.',
     closingHeadline: 'Ready to shape your next launch?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
     footerOrigin: 'São Paulo · Brazil',
@@ -119,8 +121,9 @@ const I18N = {
     htmlLang: 'es',
     ctaStart: 'Iniciar proyecto',
     whatWeDo: 'Lo que hacemos',
-    statementLead: 'Creamos soluciones en branding, estrategia y desarrollo para resolver desafíos reales,',
-    statementMuted: 'elevando la perspectiva de valor del producto y aumentando el VGV.',
+    heroMicroLead: 'Lanzamientos inmobiliarios',
+    statementLead: 'Elevamos la percepción de valor de tu desarrollo para maximizar el VGV',
+    statementMuted: 'con una metodología completa de lanzamiento inmobiliario.',
     closingHeadline: '¿Construimos el próximo lanzamiento?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
     footerOrigin: 'São Paulo · Brasil',
@@ -378,10 +381,23 @@ function initHeroReel() {
     heroSlidesEl.appendChild(slide);
   });
 
+  const microWords = document.querySelectorAll('#heroMicroRotator .hero-micro__word');
+  let microIdx = 0;
+
   setInterval(() => {
     heroIndex = (heroIndex + 1) % HERO_REEL.length;
     const slides = heroSlidesEl.querySelectorAll('.hero-slide');
     slides.forEach((s, i) => s.classList.toggle('is-active', i === heroIndex));
+
+    if (microWords.length > 1) {
+      const prevIdx = microIdx;
+      microIdx = (microIdx + 1) % microWords.length;
+      microWords.forEach((w, i) => {
+        w.classList.remove('is-active', 'is-exit');
+        if (i === prevIdx) w.classList.add('is-exit');
+        if (i === microIdx) w.classList.add('is-active');
+      });
+    }
   }, 2400);
 }
 
@@ -1007,6 +1023,7 @@ document.addEventListener('keydown', (e) => {
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const heroReelEl = document.getElementById('heroReel');
 const heroBrandLockup = document.querySelector('.hero-brand-lockup');
+const heroMicroEl = document.getElementById('heroMicro');
 const disciplinesLeadEl = document.querySelector('.disciplines-lead');
 const accItemEls = Array.from(document.querySelectorAll('#accordionList .acc-item'));
 
@@ -1095,6 +1112,14 @@ function applyMotionState(sy) {
   } else if (heroBrandLockup && sy <= 2 && heroBrandLockup.style.animation === 'none') {
     heroBrandLockup.style.opacity = '1';
     heroBrandLockup.style.transform = 'translate3d(0, 0, 0)';
+  }
+  if (heroMicroEl && sy > 2) {
+    heroMicroEl.style.animation = 'none';
+    heroMicroEl.style.opacity = Math.max(0, 1 - motionState.heroP * 1.6).toFixed(3);
+    heroMicroEl.style.transform = `translate3d(0, ${(-motionState.heroP * 18).toFixed(2)}px, 0)`;
+  } else if (heroMicroEl && sy <= 2 && heroMicroEl.style.animation === 'none') {
+    heroMicroEl.style.opacity = '1';
+    heroMicroEl.style.transform = 'translate3d(0, 0, 0)';
   }
 
   // 2. Statement Character-by-Character Illumination (Pure Opacity, Wide Soft Wave)
