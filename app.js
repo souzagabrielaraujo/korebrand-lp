@@ -795,6 +795,7 @@ function renderProjectSheet(index) {
 function openProjectSheet(index) {
   renderProjectSheet(index);
   openModal(projectModal);
+  projectSheet.scrollTop = 0;
 }
 
 document.getElementById('psCloseBtn').addEventListener('click', () => closeAllModals());
