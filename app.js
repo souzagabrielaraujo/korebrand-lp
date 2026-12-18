@@ -1,14 +1,23 @@
 /* ==========================================================================
    Kore Brands · K&CO. (korebrand.co)
-   Looping Hero Video, Scroll-Scrubbed Statement Reveal, Tight Flush Mosaic
-   with Hover Video Playback, Wide Project Sheet & 5-Step Pop-Up
+   Live PT / EN / ES Engine, Crisp Full-Bleed Hero, Mobile Scroll-Focus
+   Projects, Truly Wide Linear Project Sheet & Single-Field Step Pop-Up
    ========================================================================== */
+
+const HERO_REEL = [
+  './assets/wide-jardins.jpg',
+  './assets/wide-brand-craft.jpg',
+  './assets/casa-atlantica.jpg',
+  './assets/wide-monolito.jpg',
+  './assets/hotel-sombra.jpg'
+];
 
 const I18N = {
   pt: {
     htmlLang: 'pt-BR',
     ctaStart: 'Iniciar projeto',
-    statementText: 'Transformamos arquitetura, estratégia e presença digital em marcas que elevam o valor real do produto e atravessam o tempo.',
+    statementLead: 'Transformamos arquitetura, estratégia e presença digital em marcas que elevam o valor real do produto',
+    statementMuted: 'e atravessam o tempo.',
     closingHeadline: 'Vamos construir o próximo lançamento?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
     footerOrigin: 'São Paulo · Brasil',
@@ -57,7 +66,8 @@ const I18N = {
   en: {
     htmlLang: 'en',
     ctaStart: 'Start a project',
-    statementText: 'We shape architecture, strategy, and digital craft into brands that elevate real product value and stand the test of time.',
+    statementLead: 'We shape architecture, strategy, and digital craft into brands that elevate real product value',
+    statementMuted: 'and stand the test of time.',
     closingHeadline: 'Ready to shape your next launch?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
     footerOrigin: 'São Paulo · Brazil',
@@ -106,7 +116,8 @@ const I18N = {
   es: {
     htmlLang: 'es',
     ctaStart: 'Iniciar proyecto',
-    statementText: 'Transformamos arquitectura, estrategia y presencia digital en marcas que elevan el valor real del producto y trascienden el tiempo.',
+    statementLead: 'Transformamos arquitectura, estrategia y presencia digital en marcas que elevan el valor real del producto',
+    statementMuted: 'y trascienden el tiempo.',
     closingHeadline: '¿Construimos el próximo lanzamiento?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
     footerOrigin: 'São Paulo · Brasil',
@@ -155,18 +166,19 @@ const I18N = {
 };
 
 /*
- * 4 Projetos com os mockups reais da pasta Temporario (2 capas estáticas + 2 capas com vídeo no hover)
+ * Para ativar vídeo em qualquer projeto ao passar o mouse, preencha `video`
+ * com o caminho do arquivo .mp4 — inicia no hover e pausa ao sair.
  */
 const PROJECTS = [
   {
-    id: 'reserva-residence',
-    title: 'Reserva Residence',
-    location: 'AMC · 3 Suítes',
+    id: 'residencia-jardins',
+    title: 'Residência Jardins',
+    location: 'São Paulo',
     video: null,
     frames: [
-      './assets/reserva-residence.jpg',
+      './assets/wide-jardins.jpg',
       './assets/wide-brand-craft.jpg',
-      './assets/wide-jardins.jpg'
+      './assets/casa-atlantica.jpg'
     ],
     galleryRows: [
       { type: 'full', images: ['./assets/wide-brand-craft.jpg'] },
@@ -175,80 +187,143 @@ const PROJECTS = [
     i18n: {
       pt: {
         category: 'Branding · Strategy',
-        summary: 'Identidade visual, direção editorial de campanha e materialidade de lançamento para um residencial de 3 suítes — unindo arquitetura contemporânea, tipografia autoral e presença de marca atemporal.'
+        summary: 'Torre boutique nos Jardins. Naming, identidade visual, book em linho grafite e direção de atmosfera concebidos para elevar a percepção de valor desde o primeiro olhar.'
       },
       en: {
         category: 'Branding · Strategy',
-        summary: 'Visual identity, editorial campaign art direction, and launch collateral for a 3-suite residence — uniting contemporary architecture, bespoke typography, and timeless brand presence.'
+        summary: 'Boutique residential tower in Jardins, São Paulo. Naming, visual identity, charcoal linen print book, and twilight art direction built to elevate perceived value at first glance.'
       },
       es: {
         category: 'Branding · Strategy',
-        summary: 'Identidad visual, dirección editorial de campaña y materialidad de lanzamiento para un residencial de 3 suites — uniendo arquitectura contemporánea y presencia de marca atemporal.'
+        summary: 'Torre boutique en Jardins, São Paulo. Naming, identidad visual, libro en lino grafito y dirección de atmósfera concebidos para elevar el valor percibido desde el primer vistazo.'
       }
     }
   },
   {
-    id: 'konder-78',
-    title: 'KONDER 78',
-    location: 'São Paulo',
-    video: './assets/konder78.mp4',
+    id: 'casa-atlantica',
+    title: 'Casa Atlântica',
+    location: 'Balneário Camboriú',
+    video: null,
     frames: [
-      './assets/konder78-poster.jpg'
+      './assets/casa-atlantica.jpg',
+      './assets/mirante-digital.jpg',
+      './assets/wide-jardins.jpg'
     ],
     galleryRows: [
-      { type: 'full', images: ['./assets/wide-monolito.jpg'] },
+      { type: 'full', images: ['./assets/hotel-sombra.jpg'] },
+      { type: 'pair', images: ['./assets/mirante-digital.jpg', './assets/sinalizacao-pedra.jpg'] }
+    ],
+    i18n: {
+      pt: {
+        category: 'Strategy · Development',
+        summary: 'Lançamento frente-mar com narrativa editorial contida, experiência web interativa em tela cheia e campanha de pré-lançamento orientada à demanda qualificada.'
+      },
+      en: {
+        category: 'Strategy · Development',
+        summary: 'Oceanfront development featuring a restrained editorial narrative, full-screen interactive web experience, and a pre-launch campaign engineered for high-net-worth demand.'
+      },
+      es: {
+        category: 'Strategy · Development',
+        summary: 'Lanzamiento frente al mar con narrativa editorial sobria, experiencia web interactiva en pantalla completa y campaña de prelanzamiento orientada a demanda calificada.'
+      }
+    }
+  },
+  {
+    id: 'galeria-monolito',
+    title: 'Galeria Monólito',
+    location: 'São Paulo',
+    video: null,
+    frames: [
+      './assets/wide-monolito.jpg',
+      './assets/wide-brand-craft.jpg',
+      './assets/book-editorial.jpg'
+    ],
+    galleryRows: [
+      { type: 'full', images: ['./assets/wide-brand-craft.jpg'] },
       { type: 'pair', images: ['./assets/monolito-stand.jpg', './assets/sinalizacao-pedra.jpg'] }
     ],
     i18n: {
       pt: {
-        category: 'Branding · Motion',
-        summary: 'Direção criativa, identidade tipográfica e filme conceito guiados por luz natural, sombra arquitetônica e texturas táteis de pedra e madeira.'
+        category: 'Branding · Experiência',
+        summary: 'Stand concebido como galeria arquitetônica escura, unindo maquete iluminada, sinalização em basalto e book colecionável em uma experiência coesa.'
       },
       en: {
-        category: 'Branding · Motion',
-        summary: 'Creative direction, typographic identity, and concept film shaped by architectural light, natural shadow, and tactile stone and timber surfaces.'
+        category: 'Branding · Spatial Experience',
+        summary: 'Sales gallery conceived as a monolithic dark architectural exhibition, uniting an illuminated scale model, basalt signage, and a collectible book into one cohesive experience.'
       },
       es: {
-        category: 'Branding · Motion',
-        summary: 'Dirección creativa, identidad tipográfica y filme conceptual guiados por luz natural, sombra arquitectónica y texturas táctiles de piedra y madera.'
+        category: 'Branding · Experiencia',
+        summary: 'Showroom concebido como galería arquitectónica oscura, uniendo maqueta iluminada, señalética en basalto y libro coleccionable en una experiencia cohesiva.'
       }
     }
   },
   {
-    id: 'atelier-forma',
-    title: 'Atelier Forma',
-    location: 'Product · Direction',
+    id: 'casa-sombra',
+    title: 'Casa Sombra',
+    location: 'Trancoso',
     video: null,
     frames: [
-      './assets/concept-chair.jpg',
-      './assets/hotel-sombra.jpg'
+      './assets/hotel-sombra.jpg',
+      './assets/reserva-araucaria.jpg',
+      './assets/mirante-digital.jpg'
     ],
     galleryRows: [
-      { type: 'full', images: ['./assets/hotel-sombra.jpg'] },
+      { type: 'full', images: ['./assets/casa-atlantica.jpg'] },
+      { type: 'pair', images: ['./assets/reserva-araucaria.jpg', './assets/mirante-digital.jpg'] }
+    ],
+    i18n: {
+      pt: {
+        category: 'Branding · Development',
+        summary: 'Identidade de hospitalidade e ecossistema digital de reservas diretas para hotel boutique e residências de temporada integradas à paisagem.'
+      },
+      en: {
+        category: 'Branding · Development',
+        summary: 'Hospitality identity and direct-booking digital ecosystem for a boutique coastal hotel and private residences seamlessly integrated into the landscape.'
+      },
+      es: {
+        category: 'Branding · Development',
+        summary: 'Identidad de hospitalidad y ecosistema digital de reservas directas para hotel boutique y residencias privadas integradas al paisaje.'
+      }
+    }
+  },
+  {
+    id: 'reserva-araucaria',
+    title: 'Reserva Araucária',
+    location: 'Campos do Jordão',
+    video: null,
+    frames: [
+      './assets/reserva-araucaria.jpg',
+      './assets/wide-brand-craft.jpg',
+      './assets/book-editorial.jpg'
+    ],
+    galleryRows: [
+      { type: 'full', images: ['./assets/wide-brand-craft.jpg'] },
       { type: 'pair', images: ['./assets/reserva-araucaria.jpg', './assets/book-editorial.jpg'] }
     ],
     i18n: {
       pt: {
-        category: 'Branding · Direção 3D',
-        summary: 'Direção de arte, visualização 3D fotorealista e narrativa de marca para linha de mobiliário autoral em nogueira maciça e palha natural.'
+        category: 'Branding · Strategy',
+        summary: 'Condomínio boutique de casas assinadas em meio à mata preservada. Posicionamento silencioso, naming e materialidade inspirados em concreto, pedra e cedro.'
       },
       en: {
-        category: 'Branding · 3D Direction',
-        summary: 'Art direction, photorealistic 3D visualization, and brand narrative for an authored furniture collection crafted in solid walnut and natural cane.'
+        category: 'Branding · Strategy',
+        summary: 'Private enclave of architect-designed residences set in preserved pine forest. Quiet positioning, naming, and material system inspired by raw concrete and cedar.'
       },
       es: {
-        category: 'Branding · Dirección 3D',
-        summary: 'Dirección de arte, visualización 3D fotorrealista y narrativa de marca para una colección de mobiliario de autor en nogal macizo y fibra natural.'
+        category: 'Branding · Strategy',
+        summary: 'Condominio boutique de residencias de autor en medio del bosque preservado. Posicionamiento sobrio, naming y materialidad inspirados en hormigón y cedro.'
       }
     }
   },
   {
-    id: 'routinely-digital',
-    title: 'Routinely App',
-    location: 'Product · Development',
-    video: './assets/mockup-devices.mp4',
+    id: 'mirante-leblon',
+    title: 'Mirante Leblon',
+    location: 'Rio de Janeiro',
+    video: null,
     frames: [
-      './assets/mockup-devices-poster.jpg'
+      './assets/mirante-digital.jpg',
+      './assets/sinalizacao-pedra.jpg',
+      './assets/casa-atlantica.jpg'
     ],
     galleryRows: [
       { type: 'full', images: ['./assets/casa-atlantica.jpg'] },
@@ -256,16 +331,16 @@ const PROJECTS = [
     ],
     i18n: {
       pt: {
-        category: 'Strategy · Development',
-        summary: 'Design de produto digital, sistema visual e prototipagem em motion para experiência mobile personalizada com foco em clareza, retenção e estética editorial.'
+        category: 'Performance · Development',
+        summary: 'Experiência digital interativa e apresentador em tablet para a mesa comercial de um lançamento de altíssimo padrão na Zona Sul carioca.'
       },
       en: {
-        category: 'Strategy · Development',
-        summary: 'Digital product design, visual system, and motion prototyping for a personalized mobile experience focused on clarity, retention, and editorial craft.'
+        category: 'Performance · Development',
+        summary: 'Interactive digital flagship and bespoke tablet sales presenter crafted for an ultra-prime residential launch in Rio de Janeiro.'
       },
       es: {
-        category: 'Strategy · Development',
-        summary: 'Diseño de producto digital, sistema visual y prototipado en motion para una experiencia móvil personalizada enfocada en claridad, retención y estética editorial.'
+        category: 'Performance · Development',
+        summary: 'Experiencia digital interactiva y presentador en tablet para el equipo comercial de un lanzamiento de altísimo estándar en Río de Janeiro.'
       }
     }
   }
@@ -287,23 +362,28 @@ function showToast(msg) {
 }
 
 /* ==========================================================================
-   1. Looping Hero Video & Non-Overlapping Discipline Rotator
+   1. Crisp Full-Bleed Hero Video-Slide
    ========================================================================== */
-function initHero() {
-  const heroVideo = document.getElementById('heroVideo');
-  if (heroVideo) {
-    heroVideo.muted = true;
-    heroVideo.play().catch(() => {});
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) heroVideo.play().catch(() => {});
-    });
-  }
+const heroSlidesEl = document.getElementById('heroSlides');
+let heroIndex = 0;
+
+function initHeroReel() {
+  HERO_REEL.forEach((src, i) => {
+    const slide = document.createElement('div');
+    slide.className = `hero-slide${i === 0 ? ' is-active' : ''}`;
+    slide.innerHTML = `<img src="${src}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="eager"'} />`;
+    heroSlidesEl.appendChild(slide);
+  });
 
   const rotatorWords = document.querySelectorAll('#heroRotator .hero-rotator-word');
   let wordIdx = 0;
 
-  if (rotatorWords.length > 1) {
-    setInterval(() => {
+  setInterval(() => {
+    heroIndex = (heroIndex + 1) % HERO_REEL.length;
+    const slides = heroSlidesEl.querySelectorAll('.hero-slide');
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === heroIndex));
+
+    if (rotatorWords.length > 1) {
       const prevIdx = wordIdx;
       wordIdx = (wordIdx + 1) % rotatorWords.length;
       rotatorWords.forEach((w, i) => {
@@ -311,49 +391,65 @@ function initHero() {
         if (i === prevIdx) w.classList.add('is-exit');
         if (i === wordIdx) w.classList.add('is-active');
       });
-    }, 2600);
-  }
+    }
+  }, 2400);
 }
 
 /* ==========================================================================
-   2. Scroll-Scrubbed Statement Illumination (Smoothly Follows Scroll Up/Down)
+   2. Centered Statement Word Reveal (Re-runs Cleanly on Language Switch)
    ========================================================================== */
 const statementSection = document.getElementById('statementSection');
 const statementHeadline = document.getElementById('statementHeadline');
-let statementWordEls = [];
+let statementVisible = false;
 
 function renderStatement() {
   const dict = I18N[currentLang];
-  const words = dict.statementText.split(/\s+/);
-  statementHeadline.innerHTML = words
-    .map((w) => `<span class="scroll-word">${w}</span>`)
-    .join(' ');
-  statementWordEls = Array.from(statementHeadline.querySelectorAll('.scroll-word'));
-  updateStatementScroll();
-}
+  statementHeadline.innerHTML = `${dict.statementLead} <span class="muted-span">${dict.statementMuted}</span>`;
 
-function updateStatementScroll() {
-  if (!statementSection || !statementWordEls.length) return;
-  const rect = statementSection.getBoundingClientRect();
-  const vh = window.innerHeight || 800;
+  let wordIndex = 0;
+  function wrapTextNodes(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parts = node.textContent.split(/(\s+)/);
+      const frag = document.createDocumentFragment();
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const span = document.createElement('span');
+          span.className = 'reveal-word';
+          span.style.transitionDelay = `${Math.min(wordIndex * 24, 480)}ms`;
+          span.textContent = part;
+          wordIndex += 1;
+          frag.appendChild(span);
+        }
+      });
+      node.parentNode.replaceChild(frag, node);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      Array.from(node.childNodes).forEach(wrapTextNodes);
+    }
+  }
 
-  // Sweep starts as headline enters bottom 88% of viewport and finishes cleanly above center
-  const startY = vh * 0.88;
-  const endY = vh * 0.24;
-  const totalSpan = Math.max(1, startY - endY + rect.height * 0.22);
-  const rawProgress = (startY - rect.top) / totalSpan;
-  const progress = Math.max(0, Math.min(1, rawProgress));
-
-  const count = statementWordEls.length;
-  const spread = 2.6;
-
-  for (let i = 0; i < count; i += 1) {
-    const cursor = progress * (count + spread) - i;
-    const local = Math.max(0, Math.min(1, cursor / spread));
-    const opacity = 0.16 + local * 0.84;
-    statementWordEls[i].style.opacity = opacity.toFixed(3);
+  wrapTextNodes(statementHeadline);
+  if (statementVisible) {
+    statementSection.classList.remove('is-visible');
+    requestAnimationFrame(() => statementSection.classList.add('is-visible'));
   }
 }
+
+const statementObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        statementVisible = true;
+        entry.target.classList.add('is-visible');
+        statementObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.2 }
+);
+statementObserver.observe(statementSection);
 
 /* ==========================================================================
    3. Accordion List (All Start Closed)
@@ -376,27 +472,32 @@ document.querySelectorAll('#accordionList .acc-trigger').forEach((trigger) => {
 });
 
 /* ==========================================================================
-   4. Tight Flush Mosaic Grid (Hover-Only Titles & Hover Video Playback)
+   4. Full-Bleed Projects (Desktop Hover Swap + Mobile Scroll-Focus Reveal)
    ========================================================================== */
 const wideProjectsStack = document.getElementById('wideProjectsStack');
 const projectCursorPill = document.getElementById('projectCursorPill');
+let mobileFocusObserver = null;
 const projectControllers = [];
 
 function clearProjectTimers() {
   projectControllers.forEach((ctrl) => ctrl.stop());
   projectControllers.length = 0;
+  if (mobileFocusObserver) {
+    mobileFocusObserver.disconnect();
+    mobileFocusObserver = null;
+  }
 }
 
 function renderWideProjects() {
   clearProjectTimers();
   wideProjectsStack.innerHTML = '';
 
-  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isTouchOnly = window.matchMedia('(hover: none)').matches;
 
   PROJECTS.forEach((project, idx) => {
     const localized = project.i18n[currentLang];
     const card = document.createElement('article');
-    card.className = `mosaic-card mosaic-card--${(idx % 4) + 1}`;
+    card.className = `mosaic-card mosaic-card--${(idx % 6) + 1}`;
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', project.title);
@@ -436,18 +537,17 @@ function renderWideProjects() {
       frameEls.forEach((el, i) => el.classList.toggle('is-active', i === activeFrame));
     }
 
-    function startPreview() {
+    function startPreview(immediate = true) {
       if (videoEl) {
         card.classList.add('is-playing-video');
         videoEl.play().catch(() => {});
         return;
       }
-      if (project.frames.length <= 1) return;
-      setFrame((activeFrame + 1) % project.frames.length);
+      if (immediate) setFrame((activeFrame + 1) % project.frames.length);
       clearInterval(swapTimer);
       swapTimer = setInterval(() => {
         setFrame((activeFrame + 1) % project.frames.length);
-      }, 1350);
+      }, 1250);
     }
 
     function stopPreview() {
@@ -464,9 +564,9 @@ function renderWideProjects() {
 
     projectControllers.push({ card, start: startPreview, stop: stopPreview });
 
-    if (supportsHover) {
+    if (!isTouchOnly) {
       card.addEventListener('mouseenter', () => {
-        startPreview();
+        startPreview(true);
         if (projectCursorPill) projectCursorPill.classList.add('is-visible');
       });
       card.addEventListener('mousemove', (e) => {
@@ -489,10 +589,32 @@ function renderWideProjects() {
 
     wideProjectsStack.appendChild(card);
   });
+
+  // On touch/mobile: keep photos clean, revealing title & gentle slide ONLY on the project centered in viewport
+  if (isTouchOnly) {
+    mobileFocusObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const ctrl = projectControllers.find((c) => c.card === entry.target);
+          if (!ctrl) return;
+          if (entry.isIntersecting) {
+            ctrl.card.classList.add('is-in-focus');
+            ctrl.start(false);
+          } else {
+            ctrl.card.classList.remove('is-in-focus');
+            ctrl.stop();
+          }
+        });
+      },
+      { rootMargin: '-28% 0px -28% 0px', threshold: 0.25 }
+    );
+
+    projectControllers.forEach((ctrl) => mobileFocusObserver.observe(ctrl.card));
+  }
 }
 
 /* ==========================================================================
-   5. Unified Scroll Loop (Statement Scrub + Single-CTA Sync + Adaptive Glass)
+   5. Single-CTA Sync (Header CTA <-> Floating Glass CTA <-> Closing Section)
    ========================================================================== */
 const floatingGlassCta = document.getElementById('floatingGlassCta');
 const headerCtaBtn = document.getElementById('headerCtaBtn');
@@ -515,21 +637,7 @@ function updateCtaVisibility() {
   floatingGlassCta.classList.toggle('is-visible', pastHero && !atClosing);
 }
 
-let scrollRaf = null;
-function onScrollFrame() {
-  scrollRaf = null;
-  updateStatementScroll();
-  updateCtaVisibility();
-}
-
-function scheduleScrollUpdate() {
-  if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollFrame);
-}
-
-window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
-
-// White / Dark Theme Toggle
+// White / Dark Theme Toggle (Polestar × Work&Co White Edition <-> Darkroom)
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 function applyTheme(theme) {
   const safeTheme = theme === 'dark' ? 'dark' : 'light';
@@ -549,24 +657,16 @@ try {
   if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
 } catch (_) {}
 
+window.addEventListener('scroll', updateCtaVisibility, { passive: true });
+
 /* ==========================================================================
-   6. Modals & Truly Wide Linear Project Sheet (Supports Video or Image Hero)
+   6. Modals & Truly Wide Linear Project Sheet
    ========================================================================== */
 const wizardModal = document.getElementById('wizardModal');
 const projectModal = document.getElementById('projectModal');
 const projectSheet = document.getElementById('projectSheet');
-const psHeroMedia = document.getElementById('psHeroMedia');
-
-function stopSheetVideo() {
-  const vid = psHeroMedia ? psHeroMedia.querySelector('video') : null;
-  if (vid) {
-    vid.pause();
-    vid.currentTime = 0;
-  }
-}
 
 function closeAllModals() {
-  stopSheetVideo();
   [wizardModal, projectModal].forEach((m) => {
     m.classList.remove('is-open');
     m.setAttribute('aria-hidden', 'true');
@@ -597,19 +697,12 @@ document.querySelectorAll('[data-close-modals]').forEach((btn) => {
 let activeProjectIndex = 0;
 
 function renderProjectSheet(index) {
-  stopSheetVideo();
   activeProjectIndex = ((index % PROJECTS.length) + PROJECTS.length) % PROJECTS.length;
   const p = PROJECTS[activeProjectIndex];
   const localized = p.i18n[currentLang];
 
-  if (p.video) {
-    psHeroMedia.innerHTML = `<video src="${p.video}" poster="${p.frames[0]}" autoplay muted loop playsinline></video>`;
-    const vid = psHeroMedia.querySelector('video');
-    if (vid) vid.play().catch(() => {});
-  } else {
-    psHeroMedia.innerHTML = `<img src="${p.frames[0]}" alt="${p.title}" />`;
-  }
-
+  document.getElementById('psHeroImg').src = p.frames[0];
+  document.getElementById('psHeroImg').alt = p.title;
   document.getElementById('psTitle').textContent = p.title;
   document.getElementById('psSub').textContent = `${p.location} · ${localized.category}`;
   document.getElementById('psText').textContent = localized.summary;
@@ -890,7 +983,6 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Boot
-initHero();
+initHeroReel();
 applyLanguage('pt');
 updateCtaVisibility();
-updateStatementScroll();
