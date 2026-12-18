@@ -16,8 +16,8 @@ const I18N = {
   pt: {
     htmlLang: 'pt-BR',
     ctaStart: 'Iniciar projeto',
-    statementLead: 'Transformamos arquitetura, estratégia e presença digital em marcas que elevam o valor real do produto',
-    statementMuted: 'e atravessam o tempo.',
+    statementLead: 'Criamos soluções em branding, estratégia e desenvolvimento para resolver desafios reais —',
+    statementMuted: 'elevando o valor do produto e o VGV.',
     closingHeadline: 'Vamos construir o próximo lançamento?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
     footerOrigin: 'São Paulo · Brasil',
@@ -66,8 +66,8 @@ const I18N = {
   en: {
     htmlLang: 'en',
     ctaStart: 'Start a project',
-    statementLead: 'We shape architecture, strategy, and digital craft into brands that elevate real product value',
-    statementMuted: 'and stand the test of time.',
+    statementLead: 'We craft branding, strategy, and development solutions for real business challenges —',
+    statementMuted: 'elevating product value and GDV.',
     closingHeadline: 'Ready to shape your next launch?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
     footerOrigin: 'São Paulo · Brazil',
@@ -116,8 +116,8 @@ const I18N = {
   es: {
     htmlLang: 'es',
     ctaStart: 'Iniciar proyecto',
-    statementLead: 'Transformamos arquitectura, estrategia y presencia digital en marcas que elevan el valor real del producto',
-    statementMuted: 'y trascienden el tiempo.',
+    statementLead: 'Creamos soluciones en branding, estrategia y desarrollo para resolver desafíos reales —',
+    statementMuted: 'elevando el valor del producto y el VGV.',
     closingHeadline: '¿Construimos el próximo lanzamiento?',
     closingCities: 'São Paulo · Balneário Camboriú · Rio de Janeiro · Trancoso · Global',
     footerOrigin: 'São Paulo · Brasil',
@@ -375,23 +375,10 @@ function initHeroReel() {
     heroSlidesEl.appendChild(slide);
   });
 
-  const rotatorWords = document.querySelectorAll('#heroRotator .hero-rotator-word');
-  let wordIdx = 0;
-
   setInterval(() => {
     heroIndex = (heroIndex + 1) % HERO_REEL.length;
     const slides = heroSlidesEl.querySelectorAll('.hero-slide');
     slides.forEach((s, i) => s.classList.toggle('is-active', i === heroIndex));
-
-    if (rotatorWords.length > 1) {
-      const prevIdx = wordIdx;
-      wordIdx = (wordIdx + 1) % rotatorWords.length;
-      rotatorWords.forEach((w, i) => {
-        w.classList.remove('is-active', 'is-exit');
-        if (i === prevIdx) w.classList.add('is-exit');
-        if (i === wordIdx) w.classList.add('is-active');
-      });
-    }
   }, 2400);
 }
 
